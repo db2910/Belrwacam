@@ -38,11 +38,12 @@ interface Company {
     logo?: Photo;
   };
   location: {
-    district: string;
-    city: string;
+    street: string;
+    postalCode: string;
+    locality: string;
     country: string;
     countryCode: string;
-    street?: string;
+    postalCountry: string;
     mapUrl?: string;
   };
   contact: {
@@ -101,10 +102,21 @@ export const enquiryTypes = [
 ] as const;
 
 export const quoteHref = "/contact?enquiry=quotation#enquiry-heading";
-export const operatingCountries = ["Rwanda", "Belgium"] as const;
+export const operatingCountries = ["Belgium", "Rwanda"] as const;
 export const operatingRegion = operatingCountries.join(" and ");
 
-const companyDescription = `BELRWACAM Ltd is a construction company based in Kigali, working in ${operatingRegion}.`;
+const location = {
+  street: "Rue sous le Château 49B",
+  postalCode: "4821",
+  locality: "Andrimont",
+  country: "Belgium",
+  countryCode: "BE",
+  postalCountry: "Belgique",
+} satisfies Company["location"];
+
+export const officeLocation = `${location.locality}, ${location.country}`;
+
+const companyDescription = `BELRWACAM Ltd is a construction company based in ${officeLocation}, serving clients in ${operatingRegion}.`;
 
 const hero: Photo = {
   src: "/images/home/hero.jpg",
@@ -131,11 +143,11 @@ export const company: Company = {
   name: "BELRWACAM Ltd",
   description: companyDescription,
   introduction: [
-    `BELRWACAM Ltd is based in Kicukiro, Kigali, and undertakes construction work in ${operatingRegion}. We carried out construction works for the KKOG Rwanda warehouse in Kinigi, Musanze District.`,
+    `${companyDescription} We carried out construction work for the KKOG Rwanda warehouse in Kinigi, Musanze District.`,
     "That project covered roofing, architectural installations, drainage, electrical and plumbing work, and site finishes. Explore the case study to see the scope of our work.",
   ],
   overview: [
-    `BELRWACAM Ltd is based in Kicukiro, Kigali, and undertakes construction work in ${operatingRegion}. We carried out construction works for the KKOG Rwanda warehouse in Kinigi, following the client’s engineering designs and technical specifications.`,
+    `${companyDescription} We carried out construction work for the KKOG Rwanda warehouse in Kinigi, following the client’s engineering designs and technical specifications.`,
     "The proposed service areas cover new buildings, civil works, improvements to existing properties and construction coordination. The scope of those services is pending company confirmation.",
     "Our proposed approach is to agree the scope and responsibilities early, keep clients informed during construction and review the work before handover.",
   ],
@@ -145,12 +157,7 @@ export const company: Company = {
     descriptor: "CONSTRUCTION",
     logo: { src: "/images/branding/belrwacam-logo.webp", alt: "BELRWACAM Ltd logo", provenance: "company" },
   },
-  location: {
-    district: "Kicukiro",
-    city: "Kigali",
-    country: "Rwanda",
-    countryCode: "RW",
-  },
+  location,
   contact: {
     phone: { display: "+250 788 445 473", international: "+250788445473" },
     alternatePhone: { display: "+250 785 924 550", international: "+250785924550" },
@@ -203,7 +210,7 @@ export const company: Company = {
     { question: "How can I request a construction quotation?", answer: "Call our office with the project location, the work you need and any drawings or specifications you can share. The quotation form can help you prepare those details in your browser.", link: { label: "Open the quotation form", href: quoteHref } },
     { question: "What types of projects does BELRWACAM undertake?", answer: "Our portfolio includes industrial warehouse construction. Contact the office to discuss whether the work you have in mind fits the company’s current capabilities.", link: { label: "Explore our service areas", href: "/services" } },
     { question: "How can I discuss my project requirements?", answer: "Use the telephone numbers on the Contact Us page. It helps to have the site location, intended use, scope and preferred timing ready.", link: { label: "View contact details", href: "/contact" } },
-    { question: "Where is BELRWACAM located?", answer: "BELRWACAM Ltd is based in Kicukiro, Kigali, Rwanda. The Contact Us page links to Kicukiro on Google Maps.", link: { label: "View office location", href: "/contact" } },
+    { question: "Where is BELRWACAM located?", answer: `Our office is at ${location.street}, ${location.postalCode} ${officeLocation}. We work in ${operatingRegion}.`, link: { label: "View office location", href: "/contact" } },
     { question: "Can I view examples of previous construction projects?", answer: "The KKOG Rwanda warehouse case study describes the work BELRWACAM carried out in Kinigi, Musanze District.", link: { label: "Read the project case study", href: "/projects/kkog-rwanda" } },
   ],
   heroSlides: [
@@ -242,9 +249,3 @@ export const company: Company = {
     contactBanner: hero,
   },
 };
-
-export const officeLocation = [
-  company.location.district,
-  company.location.city,
-  company.location.country,
-].join(", ");

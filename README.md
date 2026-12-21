@@ -1,6 +1,6 @@
 # BELRWACAM Ltd
 
-A corporate website for a construction company based in Kicukiro, Kigali, and operating in Rwanda and Belgium. The five primary pages and the KKOG Rwanda case study are prerendered by Next.js. Vercel can serve the site and optimize its local images using the standard Next.js integration.
+A corporate website for a construction company based in Andrimont, Belgium, and operating in Belgium and Rwanda. The five primary pages and the KKOG Rwanda case study are prerendered by Next.js. Vercel can serve the site and optimize its local images using the standard Next.js integration.
 
 ## Development
 
@@ -37,7 +37,7 @@ Run the type check after a build or development run to include the generated Nex
 
 The contact form validates required fields and email format in the browser. After validation it keeps the entries visible and explains that the enquiry has not been sent. It makes no submission request and does not persist field values. Enquiry options are configured in `enquiryTypes` in `src/data/company.ts`. The **Request a Quote** links open the form with **Request a quotation** selected. Without JavaScript, visitors can use the office location link and listed telephone numbers.
 
-Email service integration is future work. The client-side handler in `src/components/sections/enquiry-form.tsx` is the entry point for adding an approved submission flow. The map link opens a search for Kicukiro until an exact office location is confirmed.
+Email service integration is future work. The client-side handler in `src/components/sections/enquiry-form.tsx` is the entry point for adding an approved submission flow. The map link searches for the full postal address in Andrimont until a verified Google Maps listing is available.
 
 ## Motion and gallery
 
@@ -88,7 +88,7 @@ Add a typed entry to `projects` in `src/data/projects.ts` with a unique slug, ti
 ## Content awaiting confirmation
 
 - Genuine company and KKOG construction photography.
-- Official email, exact office location and map link, plus WhatsApp, hours and social links if applicable.
+- Official email and verified Google Maps listing, plus WhatsApp, hours and social links if applicable.
 - Company overview, mission, vision, approach and service descriptions.
 - Approval of the CIO statement about technology, innovation, operational efficiency, construction quality and future direction.
 - KKOG project status if cleared for publication.

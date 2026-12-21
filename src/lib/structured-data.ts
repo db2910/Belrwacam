@@ -9,7 +9,7 @@ export const websiteId = siteUrl("/#website");
 export function siteStructuredData() {
   const { logo } = company.brand;
   const { phone, alternatePhone, email } = company.contact;
-  const { street, district, city, countryCode, mapUrl } = company.location;
+  const { street, postalCode, locality, countryCode, mapUrl } = company.location;
   const telephones = [phone?.international, alternatePhone?.international].filter(Boolean);
   const socialUrls = company.socialLinks.map(link => link.href);
   const areaServed = operatingCountries.map(name => ({ "@type": "Country", name }));
@@ -26,9 +26,10 @@ export function siteStructuredData() {
         description: company.description,
         address: {
           "@type": "PostalAddress",
-          addressLocality: `${district}, ${city}`,
+          streetAddress: street,
+          postalCode,
+          addressLocality: locality,
           addressCountry: countryCode,
-          ...(street && { streetAddress: street }),
         },
         areaServed,
         ...(logo && { logo: siteUrl(logo.src) }),

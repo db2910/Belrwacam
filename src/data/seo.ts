@@ -1,3 +1,4 @@
+import { company, officeLocation, operatingRegion } from "./company";
 import { services } from "./services";
 
 export type SocialImage = {
@@ -14,33 +15,33 @@ export type PageSeo = {
 };
 
 export const defaultSocialImage: SocialImage = {
-  src: "/images/social/belrwacam-construction-rwanda.jpg",
-  alt: "BELRWACAM Ltd logo and title beside a construction worksite",
+  src: "/images/social/belrwacam-construction-belgium-rwanda.jpg",
+  alt: "BELRWACAM Ltd. Construction in Belgium and Rwanda. Based in Andrimont, Belgium.",
   width: 1200,
   height: 630,
 };
 
 export const primarySeo = {
   home: {
-    title: "BELRWACAM Ltd | Construction Company in Rwanda",
-    description: "BELRWACAM Ltd is a construction company based in Kigali, Rwanda. Explore our approach to construction and our warehouse project for KKOG Rwanda.",
+    title: `BELRWACAM Ltd | Construction in ${operatingRegion}`,
+    description: `${company.description} Explore our work on the KKOG Rwanda warehouse.`,
   },
   about: {
-    title: "About BELRWACAM Ltd | Construction Company in Kigali",
-    description: "Learn about BELRWACAM Ltd, a construction company based in Kicukiro, Kigali, and explore our company values, approach to quality and technology.",
+    title: `About BELRWACAM Ltd | ${officeLocation}`,
+    description: `Learn how BELRWACAM Ltd, based in ${officeLocation}, approaches construction, quality and safety in ${operatingRegion}.`,
   },
   services: {
-    title: "Construction Services in Rwanda | BELRWACAM Ltd",
+    title: `Construction Services in ${operatingRegion} | BELRWACAM Ltd`,
     description: services.status === "confirmed"
-      ? "Explore BELRWACAM Ltd’s construction services in Rwanda, with information about the work we undertake and how to discuss project requirements."
-      : "Explore proposed construction service areas at BELRWACAM Ltd in Rwanda and discuss the scope and requirements of your project.",
+      ? `Explore BELRWACAM Ltd’s construction services in ${operatingRegion} and discuss your project requirements with us.`
+      : `Explore BELRWACAM Ltd’s proposed construction service areas in ${operatingRegion} and discuss your project requirements with us.`,
   },
   projects: {
     title: "Construction Projects in Rwanda | BELRWACAM Ltd",
     description: "Explore BELRWACAM Ltd’s construction portfolio in Rwanda, including the KKOG warehouse project in Kinigi, Musanze District.",
   },
   contact: {
-    title: "Contact BELRWACAM Ltd | Construction Company in Kigali",
-    description: "Contact BELRWACAM Ltd in Kicukiro, Kigali, Rwanda, to discuss construction requirements, project enquiries and quotation requests.",
+    title: `Contact BELRWACAM Ltd | ${officeLocation}`,
+    description: `Contact BELRWACAM Ltd at ${company.location.street}, ${company.location.postalCode} ${officeLocation}, for construction enquiries in ${operatingRegion}.`,
   },
 } satisfies Record<string, PageSeo>;

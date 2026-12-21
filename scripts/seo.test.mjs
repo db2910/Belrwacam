@@ -87,6 +87,20 @@ test("prerendered pages, unique metadata, sharing assets and structured data", a
     titles.add(title);
     descriptions.add(description);
 
+    if (["/", "/about", "/services", "/contact"].includes(path)) {
+      assert.match(title, /Belgium/, path);
+      assert.match(description, /Belgium and Rwanda/, path);
+    }
+    if (path === "/contact") {
+      assert.match(description, /Rue sous le Château 49B, 4821 Andrimont, Belgium/);
+      assert.match(html, /<address>[^]*?Rue sous le Château 49B[^]*?4821 Andrimont[^]*?Belgique[^]*?<\/address>/);
+      const mapLink = html.match(/href="(https:\/\/www\.google\.com\/maps\/search\/[^"<>]+)"/)?.[1];
+      assert.ok(mapLink, "office map search link");
+      const map = new URL(mapLink.replaceAll("&amp;", "&"));
+      assert.equal(map.searchParams.get("api"), "1");
+      assert.equal(map.searchParams.get("query"), "Rue sous le Château 49B, 4821 Andrimont, Belgique");
+    }
+
     const canonicals = [...html.matchAll(/<link\b[^>]*>/gi)]
       .map(([tag]) => tag)
       .filter(tag => attribute(tag, "rel") === "canonical")
@@ -121,7 +135,14 @@ test("prerendered pages, unique metadata, sharing assets and structured data", a
     const org = schema.find(node => Array.isArray(node["@type"]) && node["@type"].includes("Organization"));
     assert.equal(org?.["@id"], `${canonicalOrigin}/#organization`);
     assert.equal(org?.name, "BELRWACAM Ltd");
-    assert.equal(org?.address?.addressCountry, "RW");
+    assert.deepEqual(org?.address, {
+      "@type": "PostalAddress",
+      streetAddress: "Rue sous le Château 49B",
+      postalCode: "4821",
+      addressLocality: "Andrimont",
+      addressCountry: "BE",
+    });
+    assert.deepEqual(org?.areaServed?.map(area => area.name).sort(), ["Belgium", "Rwanda"]);
     const site = schema.find(node => node["@type"] === "WebSite");
     assert.equal(site?.publisher?.["@id"], org["@id"]);
     if (path !== "/") {
@@ -134,6 +155,7 @@ test("prerendered pages, unique metadata, sharing assets and structured data", a
       const project = schema.find(node => node["@type"] === "WebPage");
       assert.equal(project?.url, expectedUrl);
       assert.equal(project?.publisher?.["@id"], org["@id"]);
+      assert.match(project?.about?.name, /Musanze District, Rwanda$/);
       assert.match(html, /KKOG Rwanda Warehouse Construction/);
     }
   }

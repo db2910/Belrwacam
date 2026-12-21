@@ -17,7 +17,7 @@
 ## 3. Google Business Profile
 
 - Use the verified name **BELRWACAM Ltd**, choose the most accurate construction category, and enter the verified telephone and canonical website.
-- Confirm the exact office and whether customers are received there during stated hours. Configure a storefront or service area according to actual operations and profile eligibility. Keep the Kicukiro address and service-area representation consistent across the listing and the site.
+- Confirm whether customers are received at the Andrimont office during stated hours. Configure a storefront or service area according to actual operations and profile eligibility. Keep the Andrimont postal address and service areas consistent across the listing and the site.
 - Add confirmed hours, approved photographs, and genuine customer reviews. Make corrections in the central company configuration when the official business information changes. [Google Business Profile setup](https://support.google.com/business/answer/10514137) · [Business Profile representation guidelines](https://support.google.com/business/answer/3038177)
 
 ## 4. Optional Google Analytics 4
