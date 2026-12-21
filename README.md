@@ -1,6 +1,6 @@
 # BELRWACAM Ltd
 
-A corporate website for a construction company based in Andrimont, Belgium, and operating in Belgium and Rwanda. The five primary pages and the KKOG Rwanda case study are prerendered by Next.js. Vercel can serve the site and optimize its local images using the standard Next.js integration.
+A corporate website for a construction company based in Andrimont, Belgium, and operating in Belgium, Rwanda and Cameroon. The five primary pages and the KKOG Rwanda case study are prerendered by Next.js. Vercel can serve the site and optimize its local images using the standard Next.js integration.
 
 ## Development
 
@@ -20,12 +20,14 @@ npm run typecheck
 npm start
 ```
 
+Use `npm.cmd` for these commands too if PowerShell blocks `npm.ps1`.
+
 Run the type check after a build or development run to include the generated Next.js route types.
 
 ## Update company content
 
 - Edit `src/data/company.ts` for the company name, descriptions, navigation, logo, office details, contact information, social links, canonical domain and site imagery.
-- The two telephone numbers are taken from the supplied BELRWACAM logo. To update them, set `contact.phone` and `contact.alternatePhone` with a display label and an international number. A configured email uses `mailto:` and WhatsApp uses the international digits. Enter WhatsApp only once that channel is confirmed. Add a verified Google Maps place link in `location.mapUrl` and hours in `contact.hours` if available.
+- Set `contact.phone` and `contact.alternatePhone` with a display label and an international number. `contact.email` powers the email links. `contact.whatsapp` supplies the number and prefilled message for the floating WhatsApp button and contact links. Add a verified Google Maps place link in `location.mapUrl` and hours in `contact.hours` if available.
 - Replace the proposed mission, vision and approach copy, then set `directionStatus` and `approachStatus` to `"confirmed"` as each is approved.
 - Edit `company.approach`, `company.constructionSteps`, `company.values` and `company.qualityAndSafety` for the homepage and About Us. Set `valuesStatus` to `"confirmed"` after the values are approved.
 - Edit `company.heroSlides` for up to three homepage slides, `company.sectors` for sectors supported by confirmed work, and `company.faqs` for homepage questions and answers.
@@ -88,7 +90,7 @@ Add a typed entry to `projects` in `src/data/projects.ts` with a unique slug, ti
 ## Content awaiting confirmation
 
 - Genuine company and KKOG construction photography.
-- Official email and verified Google Maps listing, plus WhatsApp, hours and social links if applicable.
+- Verified Google Maps listing, plus hours and social links if applicable.
 - Company overview, mission, vision, approach and service descriptions.
 - KKOG project status if cleared for publication.
 - Preferred canonical hostname.

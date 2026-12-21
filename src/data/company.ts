@@ -50,7 +50,7 @@ interface Company {
     phone?: ContactNumber;
     alternatePhone?: ContactNumber;
     email?: string;
-    whatsapp?: ContactNumber;
+    whatsapp?: ContactNumber & { message: string };
     hours?: string;
   };
   socialLinks: LinkItem[];
@@ -102,8 +102,8 @@ export const enquiryTypes = [
 ] as const;
 
 export const quoteHref = "/contact?enquiry=quotation#enquiry-heading";
-export const operatingCountries = ["Belgium", "Rwanda"] as const;
-export const operatingRegion = operatingCountries.join(" and ");
+export const operatingCountries = ["Belgium", "Rwanda", "Cameroon"] as const;
+export const operatingRegion = new Intl.ListFormat("en-GB", { type: "conjunction" }).format(operatingCountries);
 
 const location = {
   street: "Rue sous le Château 49B",
@@ -147,7 +147,8 @@ export const company: Company = {
     "That project covered roofing, architectural installations, drainage, electrical and plumbing work, and site finishes. Explore the case study to see the scope of our work.",
   ],
   overview: [
-    `${companyDescription} We carried out construction work for the KKOG Rwanda warehouse in Kinigi, following the client’s engineering designs and technical specifications.`,
+    `${companyDescription} Our name brings together Belgium, Rwanda and Cameroun, the French name for Cameroon.`,
+    "We carried out construction work for the KKOG Rwanda warehouse in Kinigi, following the client’s engineering designs and technical specifications.",
     "The proposed service areas cover new buildings, civil works, improvements to existing properties and construction coordination. The scope of those services is pending company confirmation.",
     "Our proposed approach is to agree the scope and responsibilities early, keep clients informed during construction and review the work before handover.",
   ],
@@ -159,8 +160,14 @@ export const company: Company = {
   },
   location,
   contact: {
-    phone: { display: "+250 788 445 473", international: "+250788445473" },
+    phone: { display: "+32 488 36 00 74", international: "+32488360074" },
     alternatePhone: { display: "+250 785 924 550", international: "+250785924550" },
+    email: "belrwacam@gmail.com",
+    whatsapp: {
+      display: "+250 785 359 443",
+      international: "+250785359443",
+      message: "Hello BELRWACAM, I would like to discuss a construction project. Could you let me know what details you need to get started?",
+    },
   },
   socialLinks: [],
   mission: "To carry out construction work with care, clear communication and attention to the needs of each client.",
@@ -249,3 +256,6 @@ export const company: Company = {
     contactBanner: hero,
   },
 };
+
+const { whatsapp } = company.contact;
+export const whatsappHref = whatsapp && `https://wa.me/${whatsapp.international.slice(1)}?text=${encodeURIComponent(whatsapp.message)}`;

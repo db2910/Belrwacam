@@ -89,8 +89,22 @@ test("prerendered pages, unique metadata, sharing assets and structured data", a
 
     if (["/", "/about", "/services", "/contact"].includes(path)) {
       assert.match(title, /Belgium/, path);
-      assert.match(description, /Belgium and Rwanda/, path);
     }
+    if (path !== "/projects/kkog-rwanda") {
+      assert.match(description, /Belgium, Rwanda and Cameroon/, path);
+    }
+    if (path === "/about") {
+      assert.match(html, /Our name brings together Belgium, Rwanda and Cameroun/);
+    }
+    assert.match(html, /href="tel:\+32488360074"/, path);
+    assert.match(html, /href="mailto:belrwacam@gmail\.com"/, path);
+    assert.doesNotMatch(html, /href="tel:\+250788445473"/, path);
+    const floatingChat = html.match(/<a\b[^>]*class="floating-whatsapp"[^>]*>/)?.[0];
+    assert.ok(floatingChat, `${path} floating WhatsApp link`);
+    const chatUrl = new URL(attribute(floatingChat, "href"));
+    assert.equal(chatUrl.origin, "https://wa.me");
+    assert.equal(chatUrl.pathname, "/250785359443");
+    assert.match(chatUrl.searchParams.get("text"), /^Hello BELRWACAM, I would like to discuss a construction project\./);
     if (path === "/contact") {
       assert.match(description, /Rue sous le Château 49B, 4821 Andrimont, Belgium/);
       assert.match(html, /<address>[^]*?Rue sous le Château 49B[^]*?4821 Andrimont[^]*?Belgique[^]*?<\/address>/);
@@ -142,7 +156,9 @@ test("prerendered pages, unique metadata, sharing assets and structured data", a
       addressLocality: "Andrimont",
       addressCountry: "BE",
     });
-    assert.deepEqual(org?.areaServed?.map(area => area.name).sort(), ["Belgium", "Rwanda"]);
+    assert.deepEqual(org?.areaServed?.map(area => area.name).sort(), ["Belgium", "Cameroon", "Rwanda"]);
+    assert.deepEqual(org?.telephone, ["+32488360074", "+250785924550"]);
+    assert.equal(org?.email, "belrwacam@gmail.com");
     const site = schema.find(node => node["@type"] === "WebSite");
     assert.equal(site?.publisher?.["@id"], org["@id"]);
     if (path !== "/") {

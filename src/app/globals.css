@@ -517,11 +517,34 @@ html:has(.lightbox[open]) { overflow: hidden; }
   }
   .faq-list details[open]::details-content { block-size: auto; opacity: 1; }
 }
-.back-to-top {
+.floating-actions {
   position: fixed;
   z-index: 4;
   right: max(1rem, env(safe-area-inset-right));
   bottom: max(1rem, env(safe-area-inset-bottom));
+  display: grid;
+  justify-items: end;
+  gap: 0.55rem;
+  pointer-events: none;
+}
+.floating-whatsapp {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  min-height: 2.85rem;
+  padding-inline: 1rem;
+  border: 1px solid #ffffff6b;
+  border-radius: 999px;
+  background: #166446;
+  color: var(--white);
+  font-size: 0.875rem;
+  font-weight: 680;
+  box-shadow: 0 4px 14px #15171926;
+  pointer-events: auto;
+  transition: background-color 180ms ease;
+}
+.floating-whatsapp:hover { background: #105038; }
+.back-to-top {
   display: grid;
   width: 2.85rem;
   height: 2.85rem;

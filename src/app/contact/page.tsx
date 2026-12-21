@@ -2,7 +2,7 @@ import { ArrowUpRight, Clock3, Mail, MapPin, MessageCircle, Phone } from "lucide
 import { EnquiryForm } from "@/components/sections/enquiry-form";
 import { PageBanner } from "@/components/sections/page-banner";
 import { Reveal } from "@/components/ui/reveal";
-import { company, enquiryTypes } from "@/data/company";
+import { company, enquiryTypes, whatsappHref } from "@/data/company";
 import { primarySeo } from "@/data/seo";
 import { pageMetadata } from "@/lib/metadata";
 
@@ -51,10 +51,10 @@ export default function ContactPage() {
                   <dt><Mail size={21} aria-hidden="true" />Email</dt>
                   <dd>{email ? <a href={`mailto:${email}`}>{email}</a> : "Pending confirmation"}</dd>
                 </div>
-                {whatsapp && (
+                {whatsapp && whatsappHref && (
                   <div>
                     <dt><MessageCircle size={21} aria-hidden="true" />WhatsApp</dt>
-                    <dd><a href={`https://wa.me/${whatsapp.international.slice(1)}`}>{whatsapp.display}</a></dd>
+                    <dd><a href={whatsappHref}>{whatsapp.display}</a></dd>
                   </div>
                 )}
                 {hours && <div><dt><Clock3 size={21} aria-hidden="true" />Business hours</dt><dd>{hours}</dd></div>}
