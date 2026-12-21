@@ -204,10 +204,10 @@ address { font-style: normal; }
 .home-hero .actions { margin-top: 1.8rem; }
 .hero-name { margin-bottom: clamp(1.5rem, 3vw, 2.5rem); }
 .hero-name .eyebrow { margin-bottom: 0.7rem; }
-.hero-name-parts { display: flex; flex-wrap: wrap; gap: 0.65rem clamp(0.9rem, 2.3vw, 1.75rem); }
-.hero-name-parts li { display: grid; gap: 0.2rem; padding-left: clamp(0.55rem, 1vw, 0.85rem); border-left: 1px solid #ffffff66; }
-.hero-name-letters { font-size: clamp(1.05rem, 1.6vw, 1.4rem); line-height: 1.1; font-weight: 730; letter-spacing: 0.08em; }
-.hero-name-country { color: var(--accent); font-size: 0.86rem; line-height: 1.35; }
+.brand-name-parts { display: flex; flex-wrap: wrap; gap: 0.65rem clamp(0.9rem, 2.3vw, 1.75rem); }
+.brand-name-parts li { display: grid; gap: 0.2rem; padding-left: clamp(0.55rem, 1vw, 0.85rem); border-left: 1px solid #ffffff66; }
+.brand-name-letters { font-size: clamp(1.05rem, 1.6vw, 1.4rem); line-height: 1.1; font-weight: 730; letter-spacing: 0.08em; }
+.brand-name-country { color: var(--accent); font-size: 0.86rem; line-height: 1.35; }
 .page-banner { min-height: clamp(16rem, 25.5vw, 23.5rem); border-bottom: 3px solid var(--accent-line); }
 .project-banner { min-height: clamp(19rem, 38vw, 36rem); }
 .page-banner .banner-content { padding-block: 3.6rem; }
@@ -290,10 +290,16 @@ address { font-style: normal; }
 .site-footer { background: var(--brand-deep); color: #e2e9f2; }
 .footer-columns { display: grid; gap: 1.75rem; padding-block: 3.15rem 2.6rem; }
 .site-footer .brand { color: var(--white); }
-.footer-about p { max-width: 30ch; margin-top: 1rem; }
+.footer-about > p { max-width: 30ch; margin-top: 1rem; }
 .site-footer h2 { color: var(--white); font-size: 1rem; letter-spacing: 0; margin-bottom: 0.65rem; }
 .site-footer :where(p, li, address, .footer-contact) { font-size: 0.89rem; }
 .site-footer li + li { margin-top: 0.28rem; }
+.footer-name { margin-top: 1.15rem; }
+.footer-name .eyebrow { margin-bottom: 0.6rem; color: var(--accent); font-size: 0.69rem; }
+.footer-name .brand-name-parts { gap: 0.65rem 1rem; }
+.footer-name .brand-name-parts li { margin-top: 0; padding-left: 0.6rem; }
+.footer-name .brand-name-letters { color: var(--white); font-size: 1rem; }
+.footer-name .brand-name-country { font-size: 0.8rem; }
 .site-footer a:not(.brand):hover { text-decoration: underline; text-underline-offset: 0.24em; }
 .site-footer address { display: grid; gap: 0.4rem; overflow-wrap: anywhere; }
 .site-footer address :where(span, a) { display: flex; align-items: center; gap: 0.5rem; }

@@ -2,6 +2,7 @@ import { ArrowUpRight, Mail, MapPin, Phone } from "lucide-react";
 import Link from "next/link";
 import { AnalyticsPreferences } from "@/components/layout/analytics-preferences";
 import { Brand } from "@/components/ui/brand";
+import { BrandName } from "@/components/ui/brand-name";
 import { WhatsAppIcon } from "@/components/ui/whatsapp-icon";
 import { company, navigation, officeLocation, whatsappHref } from "@/data/company";
 import { projectHref, projects } from "@/data/projects";
@@ -17,6 +18,9 @@ export function Footer() {
         <div className="footer-columns">
           <div className="footer-about">
             <Brand />
+            <div className="footer-name">
+              <BrandName brand={company.brand} labelId="footer-name-label" />
+            </div>
             <p>{company.description}</p>
           </div>
           <nav aria-label="Footer navigation">

@@ -4,6 +4,7 @@ import { ArrowLeft, ArrowRight, Pause, Play } from "lucide-react";
 import { useInView, useReducedMotion } from "motion/react";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { ActionLink } from "@/components/ui/action-link";
+import { BrandName } from "@/components/ui/brand-name";
 import { Photo } from "@/components/ui/photo";
 import { Reveal } from "@/components/ui/reveal";
 import type { company, HeroSlide } from "@/data/company";
@@ -86,15 +87,7 @@ export function HomeHero({
       </div>
       <div className="shell banner-content">
         <Reveal className="hero-name" trigger="load">
-          <p className="eyebrow" id="hero-name-label">{brand.wordmark} stands for</p>
-          <ul className="hero-name-parts" aria-labelledby="hero-name-label" role="list">
-            {brand.nameParts.map(({ letters, country, lang }) => (
-              <li key={letters}>
-                <span className="hero-name-letters" aria-hidden="true">{letters}</span>
-                <span className="hero-name-country" lang={lang}>{country}</span>
-              </li>
-            ))}
-          </ul>
+          <BrandName brand={brand} labelId="hero-name-label" />
         </Reveal>
         <div className="hero-copy" aria-live={paused ? "polite" : "off"} aria-atomic="true">
           <Reveal className="hero-heading" trigger="load" key={slide.title}>
