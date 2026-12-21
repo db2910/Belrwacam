@@ -36,6 +36,7 @@ interface Company {
     wordmark: string;
     descriptor: string;
     logo?: Photo;
+    nameParts: readonly { letters: string; country: string; lang?: string }[];
   };
   location: {
     street: string;
@@ -157,6 +158,11 @@ export const company: Company = {
     wordmark: "BELRWACAM",
     descriptor: "CONSTRUCTION",
     logo: { src: "/images/branding/belrwacam-logo.webp", alt: "BELRWACAM Ltd logo", provenance: "company" },
+    nameParts: [
+      { letters: "BEL", country: "Belgium" },
+      { letters: "RWA", country: "Rwanda" },
+      { letters: "CAM", country: "Cameroun", lang: "fr" },
+    ],
   },
   location,
   contact: {
@@ -221,7 +227,7 @@ export const company: Company = {
     { question: "Can I view examples of previous construction projects?", answer: "The KKOG Rwanda warehouse case study describes the work BELRWACAM carried out in Kinigi, Musanze District.", link: { label: "Read the project case study", href: "/projects/kkog-rwanda" } },
   ],
   heroSlides: [
-    { title: "Building with quality and purpose.", description: `${companyDescription} Explore our work and talk to us about your project.`, photo: hero },
+    { title: "Building with quality and purpose.", description: `Based in ${officeLocation}, we work across all three countries. Talk to us about your construction project.`, photo: hero },
     { title: "Bringing projects to life.", description: "See the scope of the work we carried out for the KKOG Rwanda warehouse in Kinigi, Musanze District.", photo: coordination },
   ],
   cio: {

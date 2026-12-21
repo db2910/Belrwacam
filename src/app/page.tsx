@@ -18,7 +18,7 @@ export const metadata = pageMetadata(primarySeo.home, "/");
 export default function Home() {
   return (
     <>
-      <HomeHero slides={company.heroSlides} quoteHref={quoteHref} operatingRegion={operatingRegion} />
+      <HomeHero brand={company.brand} slides={company.heroSlides} quoteHref={quoteHref} operatingRegion={operatingRegion} />
       <section className="section" aria-labelledby="home-intro">
         <div className="shell split intro-split">
           <Reveal className="media-frame" direction="left">

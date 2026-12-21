@@ -6,15 +6,17 @@ import { useCallback, useEffect, useRef, useState } from "react";
 import { ActionLink } from "@/components/ui/action-link";
 import { Photo } from "@/components/ui/photo";
 import { Reveal } from "@/components/ui/reveal";
-import type { HeroSlide } from "@/data/company";
+import type { company, HeroSlide } from "@/data/company";
 
 const rotationInterval = 8000;
 
 export function HomeHero({
+  brand,
   slides,
   quoteHref,
   operatingRegion,
 }: {
+  brand: Pick<typeof company.brand, "wordmark" | "nameParts">;
   slides: readonly [HeroSlide, ...HeroSlide[]];
   quoteHref: string;
   operatingRegion: string;
@@ -83,9 +85,19 @@ export function HomeHero({
         ))}
       </div>
       <div className="shell banner-content">
+        <Reveal className="hero-name" trigger="load">
+          <p className="eyebrow" id="hero-name-label">{brand.wordmark} stands for</p>
+          <ul className="hero-name-parts" aria-labelledby="hero-name-label" role="list">
+            {brand.nameParts.map(({ letters, country, lang }) => (
+              <li key={letters}>
+                <span className="hero-name-letters" aria-hidden="true">{letters}</span>
+                <span className="hero-name-country" lang={lang}>{country}</span>
+              </li>
+            ))}
+          </ul>
+        </Reveal>
         <div className="hero-copy" aria-live={paused ? "polite" : "off"} aria-atomic="true">
           <Reveal className="hero-heading" trigger="load" key={slide.title}>
-            <p className="eyebrow">Construction in {operatingRegion}</p>
             <h1>{slide.title}</h1>
           </Reveal>
           <Reveal trigger="load" delay={0.08} key={slide.description}>

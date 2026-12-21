@@ -202,6 +202,12 @@ address { font-style: normal; }
 .home-hero h1 { max-width: 13ch; font-size: clamp(3.12rem, 6.4vw, 5.8rem); }
 .home-hero .banner-description { max-width: 31rem; }
 .home-hero .actions { margin-top: 1.8rem; }
+.hero-name { margin-bottom: clamp(1.5rem, 3vw, 2.5rem); }
+.hero-name .eyebrow { margin-bottom: 0.7rem; }
+.hero-name-parts { display: flex; flex-wrap: wrap; gap: 0.65rem clamp(0.9rem, 2.3vw, 1.75rem); }
+.hero-name-parts li { display: grid; gap: 0.2rem; padding-left: clamp(0.55rem, 1vw, 0.85rem); border-left: 1px solid #ffffff66; }
+.hero-name-letters { font-size: clamp(1.05rem, 1.6vw, 1.4rem); line-height: 1.1; font-weight: 730; letter-spacing: 0.08em; }
+.hero-name-country { color: var(--accent); font-size: 0.86rem; line-height: 1.35; }
 .page-banner { min-height: clamp(16rem, 25.5vw, 23.5rem); border-bottom: 3px solid var(--accent-line); }
 .project-banner { min-height: clamp(19rem, 38vw, 36rem); }
 .page-banner .banner-content { padding-block: 3.6rem; }
