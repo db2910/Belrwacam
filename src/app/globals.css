@@ -251,11 +251,11 @@ address { font-style: normal; }
 .approach-grid svg, .values-grid svg, .quality-list svg { flex-shrink: 0; color: var(--accent-ink); }
 .quality-list { margin-top: 1.2rem; }
 .cio-layout { align-items: center; gap: clamp(1.5rem, 5vw, 4.5rem); padding: clamp(1.2rem, 3.7vw, 3.1rem); background: var(--surface-tint); border-left: 3px solid var(--accent-line); border-radius: var(--radius); }
-.cio-portrait { overflow: hidden; aspect-ratio: 5 / 7; width: 100%; max-width: 23rem; border-radius: var(--radius); background: var(--surface); }
-.portrait-placeholder { display: grid; place-content: center; justify-items: center; gap: 0.8rem; color: var(--muted); height: 100%; }
+.cio-portrait { justify-self: center; overflow: hidden; aspect-ratio: 5 / 7; width: 100%; max-width: 23rem; border-radius: var(--radius); background: var(--surface); }
 .cio-copy { max-width: 37rem; }
 .cio-headline { font-size: clamp(2rem, 3.3vw, 3rem); line-height: 1.08; }
-.cio-copy p { color: var(--muted); margin-top: 0.85rem; font-size: clamp(1rem, 1.5vw, 1.13rem); }
+.cio-copy blockquote { margin-top: 1rem; color: var(--muted); font-size: clamp(1rem, 1.5vw, 1.13rem); }
+.cio-copy blockquote p + p { margin-top: 0.9rem; }
 .cio-signature { display: grid; gap: 0.1rem; margin-top: 1.4rem; padding-left: 0.85rem; border-left: 3px solid var(--accent-line); }
 .cio-signature span { color: var(--muted); font-size: 0.92rem; }
 

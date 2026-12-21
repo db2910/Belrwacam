@@ -30,7 +30,7 @@ Run the type check after a build or development run to include the generated Nex
 - Edit `company.approach`, `company.constructionSteps`, `company.values` and `company.qualityAndSafety` for the homepage and About Us. Set `valuesStatus` to `"confirmed"` after the values are approved.
 - Edit `company.heroSlides` for up to three homepage slides, `company.sectors` for sectors supported by confirmed work, and `company.faqs` for homepage questions and answers.
 - Edit `src/data/services.ts` to manage service summaries, detailed overviews and activities. Use unique IDs because the homepage links to the service sections by ID. Set the service content to `"confirmed"` after it has been approved.
-- Clement Kanyemera’s portrait, designation and proposed statement are in `company.cio`. Development shows the draft for review. Production displays the portrait and designation and withholds the statement while `messageStatus` is `"pending-approval"`. Set it to `"approved"` once cleared. For an isolated local production preview, build with `SHOW_DRAFT_CIO=true` and unset the variable afterward.
+- Edit `company.cio` to update Clement Kanyemera’s portrait, designation and message. The About Us page displays the configured message in every build.
 - Structured data is assembled in `src/lib/structured-data.ts` from the company, service and project configuration. Leave unverified addresses, identifiers, hours and social profiles out of the configuration.
 
 ## Enquiry form preview
@@ -90,7 +90,6 @@ Add a typed entry to `projects` in `src/data/projects.ts` with a unique slug, ti
 - Genuine company and KKOG construction photography.
 - Official email and verified Google Maps listing, plus WhatsApp, hours and social links if applicable.
 - Company overview, mission, vision, approach and service descriptions.
-- Approval of the CIO statement about technology, innovation, operational efficiency, construction quality and future direction.
 - KKOG project status if cleared for publication.
 - Preferred canonical hostname.
 

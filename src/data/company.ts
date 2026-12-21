@@ -67,11 +67,11 @@ interface Company {
   faqs: { question: string; answer: string; link?: LinkItem }[];
   heroSlides: readonly [HeroSlide, ...HeroSlide[]];
   cio: {
-    name?: string;
+    heading: string;
+    name: string;
     role: string;
-    portrait?: Photo;
+    portrait: Photo;
     headline: string;
-    messageStatus: "pending-approval" | "approved";
     message: string[];
   };
   imagery: {
@@ -218,11 +218,11 @@ export const company: Company = {
     { title: "Bringing projects to life.", description: "See the scope of the work we carried out for the KKOG Rwanda warehouse in Kinigi, Musanze District.", photo: coordination },
   ],
   cio: {
+    heading: "Message from our CIO",
     name: "Clement Kanyemera",
     role: "Chief Information Officer",
-    portrait: { src: "/images/about/clement-kanyemera-belrwacam-cio.webp", alt: "Portrait of Clement Kanyemera", position: "center 62%", provenance: "company" },
+    portrait: { src: "/images/about/clement-kanyemera-belrwacam-cio.webp", alt: "Portrait of Clement Kanyemera", position: "center 52%", provenance: "company" },
     headline: "Building today. Preparing for tomorrow.",
-    messageStatus: "pending-approval",
     message: [
       "At BELRWACAM, we believe that the future of construction lies in combining quality workmanship with innovation, effective management and the responsible use of technology.",
       "Our focus is on creating an environment where technology supports better planning, strengthens collaboration and improves the way we deliver projects. From construction site operations to organizational management, we continuously seek opportunities to improve efficiency, transparency and decision-making.",

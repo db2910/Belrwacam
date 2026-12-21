@@ -1,4 +1,4 @@
-import { CircleCheck, Handshake, Lightbulb, ScanFace, Target, UserRound, Waypoints } from "lucide-react";
+import { CircleCheck, Handshake, Lightbulb, ScanFace, Target, Waypoints } from "lucide-react";
 import { QualityCommitment } from "@/components/sections/company-sections";
 import { ConstructionApproach } from "@/components/sections/construction-approach";
 import { ContactCta } from "@/components/sections/contact-cta";
@@ -16,8 +16,6 @@ const valueIcons = [Handshake, CircleCheck, ScanFace, Lightbulb, Waypoints];
 
 export default function About() {
   const { cio } = company;
-  const showDraft = process.env.NODE_ENV === "development" || process.env.SHOW_DRAFT_CIO === "true";
-  const hasCioMessage = cio.message.length > 0 && (cio.messageStatus === "approved" || showDraft);
 
   return (
     <>
@@ -84,24 +82,14 @@ export default function About() {
       <section className="section" id="cio-section" aria-labelledby="cio">
         <div className="shell cio-layout">
           <Reveal className="cio-portrait" direction="left">
-            {cio.portrait ? (
-              <Photo photo={cio.portrait} sizes="(min-width: 48rem) 32vw, 100vw" />
-            ) : (
-              <div className="portrait-placeholder">
-                <UserRound size={68} strokeWidth={1.1} aria-hidden="true" />
-              </div>
-            )}
+            <Photo photo={cio.portrait} sizes="(min-width: 72rem) 368px, (min-width: 48rem) 32vw, (min-width: 30rem) 368px, 82vw" />
           </Reveal>
-          <Reveal className="cio-copy" direction="right">
-            <h2 className="eyebrow" id="cio">Message from our CIO</h2>
+          <Reveal className="cio-copy" direction="right" delay={0.08}>
+            <h2 className="eyebrow" id="cio">{cio.heading}</h2>
             <h3 className="cio-headline">{cio.headline}</h3>
-            {hasCioMessage ? (
-              <blockquote>{cio.message.map((paragraph) => <p key={paragraph}>{paragraph}</p>)}</blockquote>
-            ) : (
-              <p>The CIO’s statement is pending company approval.</p>
-            )}
+            <blockquote>{cio.message.map((paragraph) => <p key={paragraph}>{paragraph}</p>)}</blockquote>
             <div className="cio-signature">
-              <strong>{cio.name ?? "Name pending confirmation"}</strong>
+              <strong>{cio.name}</strong>
               <span>{cio.role}</span>
             </div>
           </Reveal>
