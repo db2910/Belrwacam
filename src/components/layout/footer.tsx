@@ -1,7 +1,8 @@
-import { ArrowUpRight, Mail, MapPin, MessageCircle, Phone } from "lucide-react";
+import { ArrowUpRight, Mail, MapPin, Phone } from "lucide-react";
 import Link from "next/link";
 import { AnalyticsPreferences } from "@/components/layout/analytics-preferences";
 import { Brand } from "@/components/ui/brand";
+import { WhatsAppIcon } from "@/components/ui/whatsapp-icon";
 import { company, navigation, officeLocation, whatsappHref } from "@/data/company";
 import { projectHref, projects } from "@/data/projects";
 import { isIndexableDeployment } from "@/lib/deployment";
@@ -29,7 +30,7 @@ export function Footer() {
               {phone && <a href={`tel:${phone.international}`}><Phone size={17} aria-hidden="true" />{phone.display}</a>}
               {alternatePhone && <a href={`tel:${alternatePhone.international}`}><Phone size={17} aria-hidden="true" />{alternatePhone.display}</a>}
               {email && <a href={`mailto:${email}`}><Mail size={17} aria-hidden="true" />{email}</a>}
-              {whatsappHref && <a href={whatsappHref}><MessageCircle size={17} aria-hidden="true" />WhatsApp</a>}
+              {whatsappHref && <a href={whatsappHref}><WhatsAppIcon size={17} />WhatsApp</a>}
             </address>
             <Link className="footer-contact" href="/contact">Contact the office <ArrowUpRight size={15} aria-hidden="true" /></Link>
             {company.socialLinks.length > 0 && (

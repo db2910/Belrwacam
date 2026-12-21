@@ -1,7 +1,8 @@
-import { ArrowUpRight, Clock3, Mail, MapPin, MessageCircle, Phone } from "lucide-react";
+import { ArrowUpRight, Clock3, Mail, MapPin, Phone } from "lucide-react";
 import { EnquiryForm } from "@/components/sections/enquiry-form";
 import { PageBanner } from "@/components/sections/page-banner";
 import { Reveal } from "@/components/ui/reveal";
+import { WhatsAppIcon } from "@/components/ui/whatsapp-icon";
 import { company, enquiryTypes, whatsappHref } from "@/data/company";
 import { primarySeo } from "@/data/seo";
 import { pageMetadata } from "@/lib/metadata";
@@ -53,7 +54,7 @@ export default function ContactPage() {
                 </div>
                 {whatsapp && whatsappHref && (
                   <div>
-                    <dt><MessageCircle size={21} aria-hidden="true" />WhatsApp</dt>
+                    <dt><WhatsAppIcon size={21} />WhatsApp</dt>
                     <dd><a href={whatsappHref}>{whatsapp.display}</a></dd>
                   </div>
                 )}

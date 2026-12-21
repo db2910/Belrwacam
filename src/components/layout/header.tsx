@@ -1,10 +1,11 @@
 "use client";
 
-import { ArrowUp, ArrowUpRight, MapPin, Menu, MessageCircle, X } from "lucide-react";
+import { ArrowUp, ArrowUpRight, MapPin, Menu, X } from "lucide-react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
 import { Brand } from "@/components/ui/brand";
+import { WhatsAppIcon } from "@/components/ui/whatsapp-icon";
 import { navigation, officeLocation, quoteHref, whatsappHref } from "@/data/company";
 
 export function Header() {
@@ -116,7 +117,7 @@ export function Header() {
         </button>
         {whatsappHref && (
           <a className="floating-whatsapp" href={whatsappHref} aria-label="Chat with BELRWACAM on WhatsApp">
-            <MessageCircle size={20} aria-hidden="true" />
+            <WhatsAppIcon size={20} />
             WhatsApp
           </a>
         )}
