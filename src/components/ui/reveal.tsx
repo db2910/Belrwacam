@@ -1,11 +1,13 @@
 "use client";
 
-import { domAnimation, LazyMotion, useReducedMotion } from "motion/react";
+import { LazyMotion, useReducedMotion } from "motion/react";
 import * as m from "motion/react-m";
 import type { ReactNode } from "react";
 
+const loadFeatures = () => import("./motion-features").then(module => module.default);
+
 export function MotionProvider({ children }: { children: ReactNode }) {
-  return <LazyMotion features={domAnimation} strict>{children}</LazyMotion>;
+  return <LazyMotion features={loadFeatures} strict>{children}</LazyMotion>;
 }
 
 export function Reveal({

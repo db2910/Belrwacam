@@ -4,15 +4,16 @@ import { ProjectFeature } from "@/components/sections/project-feature";
 import { Reveal } from "@/components/ui/reveal";
 import { company } from "@/data/company";
 import { projects } from "@/data/projects";
+import { primarySeo } from "@/data/seo";
 import { pageMetadata } from "@/lib/metadata";
 
 const description = "Explore the BELRWACAM Ltd construction portfolio.";
-export const metadata = pageMetadata("Projects", description, "/projects", company.imagery.projectsBanner);
+export const metadata = pageMetadata(primarySeo.projects, "/projects");
 
 export default function ProjectsPage() {
   return (
     <>
-      <PageBanner title="Projects" description={description} photo={company.imagery.projectsBanner} />
+      <PageBanner title="Projects" path="/projects" description={description} photo={company.imagery.projectsBanner} />
       <section className="section" aria-labelledby="portfolio">
         <div className="shell">
           <Reveal className="section-head">

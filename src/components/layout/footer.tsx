@@ -1,10 +1,14 @@
 import { ArrowUpRight, Mail, MapPin, MessageCircle, Phone } from "lucide-react";
 import Link from "next/link";
+import { AnalyticsPreferences } from "@/components/layout/analytics-preferences";
 import { Brand } from "@/components/ui/brand";
 import { company, navigation, officeLocation } from "@/data/company";
+import { projectHref, projects } from "@/data/projects";
+import { isIndexableDeployment } from "@/lib/deployment";
 
 export function Footer() {
   const { email, phone, alternatePhone, whatsapp } = company.contact;
+  const analyticsId = isIndexableDeployment() ? process.env.NEXT_PUBLIC_GA_MEASUREMENT_ID?.trim() : undefined;
 
   return (
     <footer className="site-footer">
@@ -37,6 +41,13 @@ export function Footer() {
         </div>
         <div className="footer-bottom">
           <small>© {new Date().getFullYear()} {company.name}. All rights reserved.</small>
+          {analyticsId && /^G-[A-Z0-9]+$/.test(analyticsId) && (
+            <AnalyticsPreferences
+              id={analyticsId}
+              origin={new URL(company.siteUrl).origin}
+              trackedPaths={[...navigation.map(({ href }) => href), ...projects.map(projectHref)]}
+            />
+          )}
         </div>
       </div>
     </footer>

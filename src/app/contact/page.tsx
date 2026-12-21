@@ -3,10 +3,10 @@ import { EnquiryForm } from "@/components/sections/enquiry-form";
 import { PageBanner } from "@/components/sections/page-banner";
 import { Reveal } from "@/components/ui/reveal";
 import { company, enquiryTypes, officeLocation } from "@/data/company";
+import { primarySeo } from "@/data/seo";
 import { pageMetadata } from "@/lib/metadata";
 
-const description = "Find office and contact information for BELRWACAM Ltd in Kicukiro, Kigali.";
-export const metadata = pageMetadata("Contact Us", description, "/contact", company.imagery.contactBanner);
+export const metadata = pageMetadata(primarySeo.contact, "/contact");
 
 export default function ContactPage() {
   const { email, phone, alternatePhone, whatsapp, hours } = company.contact;
@@ -15,7 +15,7 @@ export default function ContactPage() {
 
   return (
     <>
-      <PageBanner title="Contact Us" description="Talk to BELRWACAM Ltd about the site, scope and timing of your construction project." photo={company.imagery.contactBanner} />
+      <PageBanner title="Contact Us" path="/contact" description="Talk to BELRWACAM Ltd about the site, scope and timing of your construction project." photo={company.imagery.contactBanner} />
       <section className="section section-soft">
         <div className="shell contact-layout">
           <Reveal className="contact-information" direction="left">

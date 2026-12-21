@@ -294,6 +294,10 @@ address { font-style: normal; }
 .site-footer address svg { color: var(--accent); flex-shrink: 0; }
 .site-footer .footer-contact { display: inline-flex; gap: 0.4rem; align-items: center; margin-top: 0.72rem; color: var(--accent); text-decoration: underline; text-underline-offset: 0.24em; }
 .footer-bottom { color: #c4d0de; border-top: 1px solid #ffffff30; padding-block: 1rem; font-size: 0.9rem; }
+.analytics-preferences { margin-top: 0.6rem; max-width: 34rem; }
+.analytics-preferences summary { width: fit-content; padding: 0.25rem 0; cursor: pointer; text-decoration: underline; text-underline-offset: 0.2em; }
+.analytics-preferences p { margin-top: 0.4rem; }
+.analytics-preferences button { margin: 0.5rem 0.4rem 0 0; padding: 0.45rem 0.7rem; border: 1px solid currentColor; border-radius: 0.25rem; cursor: pointer; }
 .not-found p { margin-block: 0.7rem 1.3rem; }
 
 .values-layout { display: grid; gap: clamp(1.5rem, 5vw, 4.5rem); }
@@ -473,6 +477,7 @@ html:has(.lightbox[open]) { overflow: hidden; }
 .breadcrumb-inner a { color: var(--brand); text-decoration: underline; text-underline-offset: 0.2em; }
 .breadcrumb-inner [aria-current] { color: var(--brand); font-weight: 650; }
 .photo-context { font-size: 0.82rem; color: var(--muted); }
+.related-services { display: flex; flex-wrap: wrap; gap: 0.25rem 1.25rem; margin-top: 1rem; }
 .project-summary .photo-context { color: #e2e9ed; margin-top: 0.9rem; }
 .sector-list { display: grid; gap: 1.15rem; }
 .sector-entry { display: grid; overflow: hidden; align-items: stretch; border: 1px solid var(--line); border-radius: var(--radius); background: var(--surface-tint); }

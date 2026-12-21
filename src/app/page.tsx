@@ -9,14 +9,11 @@ import { Photo } from "@/components/ui/photo";
 import { Reveal } from "@/components/ui/reveal";
 import { company, operatingRegion, quoteHref } from "@/data/company";
 import { featuredProject } from "@/data/projects";
+import { primarySeo } from "@/data/seo";
 import { services } from "@/data/services";
 import { pageMetadata } from "@/lib/metadata";
 
-export const metadata = pageMetadata(
-  `Construction in ${operatingRegion}`,
-  `${company.description} Explore its warehouse construction work for KKOG Rwanda.`,
-  "/",
-);
+export const metadata = pageMetadata(primarySeo.home, "/");
 
 export default function Home() {
   return (

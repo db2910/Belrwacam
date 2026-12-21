@@ -2,7 +2,7 @@
 
 import { ArrowLeft, ArrowRight, Pause, Play } from "lucide-react";
 import { useInView, useReducedMotion } from "motion/react";
-import { useEffect, useRef, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import { ActionLink } from "@/components/ui/action-link";
 import { Photo } from "@/components/ui/photo";
 import { Reveal } from "@/components/ui/reveal";
@@ -21,26 +21,37 @@ export function HomeHero({
 }) {
   const visibleSlides = slides.slice(0, 3);
   const [index, setIndex] = useState(0);
+  const [requestedImages, setRequestedImages] = useState([0]);
+  const [visibleImage, setVisibleImage] = useState(0);
   const [paused, setPaused] = useState(false);
   const [hovered, setHovered] = useState(false);
   const hero = useRef<HTMLElement>(null);
+  const selectedImage = useRef(0);
+  const loadedImages = useRef(new Set([0]));
   const inView = useInView(hero, { amount: 0.25 });
   const reducedMotion = useReducedMotion();
   const count = visibleSlides.length;
   const slide = visibleSlides[index];
   const autoplay = count > 1 && !reducedMotion && !paused;
 
+  const selectSlide = useCallback((next: number) => {
+    selectedImage.current = next;
+    setIndex(next);
+    setRequestedImages(current => current.includes(next) ? current : [...current, next]);
+    if (loadedImages.current.has(next)) setVisibleImage(next);
+  }, []);
+
   useEffect(() => {
     if (!autoplay || hovered || !inView) return;
     const timer = window.setInterval(() => {
-      if (!document.hidden) setIndex(current => (current + 1) % count);
+      if (!document.hidden) selectSlide((index + 1) % count);
     }, rotationInterval);
     return () => window.clearInterval(timer);
-  }, [autoplay, count, hovered, inView]);
+  }, [autoplay, count, hovered, index, inView, selectSlide]);
 
   function navigate(next: number) {
     setPaused(true);
-    setIndex((next + count) % count);
+    selectSlide((next + count) % count);
   }
 
   return (
@@ -56,9 +67,18 @@ export function HomeHero({
       onPointerLeave={() => setHovered(false)}
     >
       <div className="hero-images" aria-hidden="true">
-        {visibleSlides.map(({ photo, title }, position) => (
-          <div className="hero-image" data-current={position === index} key={title}>
-            <Photo photo={photo} sizes="100vw" preload={position === 0} decorative />
+        {visibleSlides.map(({ photo, title }, position) => requestedImages.includes(position) && (
+          <div className="hero-image" data-current={position === visibleImage} key={title}>
+            <Photo
+              photo={photo}
+              sizes="100vw"
+              preload={position === 0}
+              decorative
+              onLoad={() => {
+                loadedImages.current.add(position);
+                if (selectedImage.current === position) setVisibleImage(position);
+              }}
+            />
           </div>
         ))}
       </div>

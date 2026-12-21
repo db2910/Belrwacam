@@ -1,6 +1,11 @@
 import type { MetadataRoute } from "next";
-import { company } from "@/data/company";
+import { isIndexableDeployment } from "@/lib/deployment";
+import { siteUrl } from "@/lib/metadata";
 
 export default function robots(): MetadataRoute.Robots {
-  return { rules: { userAgent: "*", allow: "/" }, sitemap: `${company.siteUrl}/sitemap.xml` };
+  return {
+    // Preview crawling stays possible so robots can read the noindex response.
+    rules: { userAgent: "*", allow: "/" },
+    ...(isIndexableDeployment() && { sitemap: siteUrl("/sitemap.xml") }),
+  };
 }

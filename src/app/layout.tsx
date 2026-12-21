@@ -2,32 +2,21 @@ import type { Metadata } from "next";
 import { Inter } from "next/font/google";
 import { Footer } from "@/components/layout/footer";
 import { Header } from "@/components/layout/header";
+import { JsonLd } from "@/components/ui/json-ld";
 import { MotionProvider } from "@/components/ui/reveal";
-import { company, operatingRegion } from "@/data/company";
+import { company } from "@/data/company";
+import { isIndexableDeployment } from "@/lib/deployment";
+import { siteStructuredData } from "@/lib/structured-data";
 import "./globals.css";
 
 const inter = Inter({ subsets: ["latin"], display: "swap", variable: "--font-inter" });
+const verification = isIndexableDeployment() ? process.env.GOOGLE_SITE_VERIFICATION?.trim() : undefined;
 
 export const metadata: Metadata = {
   metadataBase: new URL(company.siteUrl),
-  title: { default: company.name, template: `%s | ${company.name}` },
+  title: company.name,
   description: company.description,
-};
-
-const organization = {
-  "@context": "https://schema.org",
-  "@type": "Organization",
-  name: company.name,
-  url: company.siteUrl,
-  logo: company.brand.logo && new URL(company.brand.logo.src, company.siteUrl).href,
-  telephone: company.contact.phone?.international,
-  description: company.description,
-  address: {
-    "@type": "PostalAddress",
-    addressLocality: company.location.city,
-    addressCountry: company.location.countryCode,
-  },
-  areaServed: operatingRegion,
+  ...(verification && { verification: { google: verification } }),
 };
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
@@ -38,10 +27,7 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
         <Header />
         <main id="main-content" tabIndex={-1}><MotionProvider>{children}</MotionProvider></main>
         <Footer />
-        <script
-          type="application/ld+json"
-          dangerouslySetInnerHTML={{ __html: JSON.stringify(organization).replace(/</g, "\\u003c") }}
-        />
+        <JsonLd data={siteStructuredData()} />
       </body>
     </html>
   );

@@ -31,7 +31,7 @@ Run the type check after a build or development run to include the generated Nex
 - Edit `company.heroSlides` for up to three homepage slides, `company.sectors` for sectors supported by confirmed work, and `company.faqs` for homepage questions and answers.
 - Edit `src/data/services.ts` to manage service summaries, detailed overviews and activities. Use unique IDs because the homepage links to the service sections by ID. Set the service content to `"confirmed"` after it has been approved.
 - Clement Kanyemera’s portrait, designation and proposed statement are in `company.cio`. Development shows the draft for review. Production displays the portrait and designation and withholds the statement while `messageStatus` is `"pending-approval"`. Set it to `"approved"` once cleared. For an isolated local production preview, build with `SHOW_DRAFT_CIO=true` and unset the variable afterward.
-- Organization structured data lives in `src/app/layout.tsx`. Add any approved identifiers and contact fields there through the central company configuration.
+- Structured data is assembled in `src/lib/structured-data.ts` from the company, service and project configuration. Leave unverified addresses, identifiers, hours and social profiles out of the configuration.
 
 ## Enquiry form preview
 
@@ -55,7 +55,7 @@ Save replacement files under `public/images`. The web path starts at `/images/`,
 | Homepage and interior banners | `public/images/home/hero.jpg` | `company.imagery` |
 | Company photography | `public/images/about/company.jpg` | `company.imagery.company` |
 | Site coordination photography | `public/images/about/site-coordination.jpg` | `company.imagery.coordination` |
-| CIO portrait | `public/images/clement.jpeg` | `company.cio.portrait` |
+| CIO portrait | `public/images/clement.jpeg` (original), `public/images/about/clement-kanyemera-belrwacam-cio.webp` (web copy) | `company.cio.portrait` |
 | Service photography | `public/images/services/` | Each service’s `image` |
 | Approved KKOG cover | `public/images/projects/kkog/cover.jpg` | `featuredProject.cover` |
 | Approved KKOG gallery | `public/images/projects/kkog/gallery-01.jpg`, `gallery-02.jpg`, and so on | `featuredProject.gallery` |
@@ -75,6 +75,15 @@ Add a typed entry to `projects` in `src/data/projects.ts` with a unique slug, ti
 3. In Vercel open **Settings → Domains**. Add `belrwacam.com` and `www.belrwacam.com`, then configure the alternate hostname to redirect to the canonical one. Copy the DNS records Vercel shows for this project. [Vercel custom domains](https://vercel.com/docs/domains/working-with-domains/add-a-domain)
 4. If Namecheap manages the DNS, open **Domain List → Manage → Advanced DNS → Host Records**. Configure the apex `@` and `www` with the records and exact targets provided by Vercel. Keep existing email and verification records in place. If the domain uses another DNS provider, edit the records at that provider. [Namecheap DNS records](https://www.namecheap.com/support/knowledgebase/article.aspx/319/2237/how-can-i-set-up-an-a-address-record-for-my-domain/)
 5. Wait for Vercel to verify DNS and issue HTTPS certificates. Check both hostnames, the redirect and the canonical URL.
+
+## Search, sharing and analytics
+
+- Keep the preferred HTTPS origin in `company.siteUrl`. Primary page titles and descriptions are in `src/data/seo.ts`, and project-specific metadata lives in the project record. Update share cards and their dimensions together. The KKOG social card uses supplied logos until there is an approved photograph of the actual warehouse.
+- Verify that Vercel exposes `VERCEL_ENV` to builds. Vercel production emits indexable pages and the canonical sitemap. Previews and local builds emit noindex metadata and an HTTP `X-Robots-Tag`, and their sitemap is empty. For non-Vercel production, set `SEO_INDEXABLE=true` at build and start time. A Vercel preview value takes precedence over that flag. [Vercel system environment variables](https://vercel.com/docs/environment-variables/system-environment-variables)
+- Use DNS TXT verification for the Search Console Domain property. `GOOGLE_SITE_VERIFICATION` is optional for URL-prefix HTML verification. See the [SEO launch checklist](docs/SEO-LAUNCH-CHECKLIST.md) for verification, submission, local listings and monitoring.
+- To enable GA4, set `NEXT_PUBLIC_GA_MEASUREMENT_ID` in the indexable production build. The tag starts only on the canonical browser origin after a visitor chooses **Allow analytics**. Use **Analytics preferences** to change the choice. Turn off Enhanced Measurement on the dedicated GA4 stream. The app records page views, project detail views and contact link clicks with a query-free page URL. It sends no contact form values or lead conversion from local form validation. See [.env.example](.env.example) and the [launch checklist](docs/SEO-LAUNCH-CHECKLIST.md).
+- Run `npm run test:seo` against an indexable production-mode server at `http://127.0.0.1:4201`, or set `SEO_TEST_BASE_URL` for a different host. Use `SEO_TEST_INDEXABLE=false` for a preview run. `SEO_TEST_CANONICAL_ORIGIN` defaults to `https://www.belrwacam.com`. In PowerShell, use `npm.cmd` for these commands when needed.
+- If you publish a new project, its canonical route enters the sitemap automatically. Set `indexable: false` to exclude a project, or provide an actual content modification date in `lastModified` when known.
 
 ## Content awaiting confirmation
 

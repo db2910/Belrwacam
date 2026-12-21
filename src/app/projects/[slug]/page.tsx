@@ -6,9 +6,12 @@ import { notFound } from "next/navigation";
 import { ContactCta } from "@/components/sections/contact-cta";
 import { PageBanner } from "@/components/sections/page-banner";
 import { ProjectGallery } from "@/components/sections/project-gallery";
+import { JsonLd } from "@/components/ui/json-ld";
 import { Reveal } from "@/components/ui/reveal";
 import { projectHref, projects } from "@/data/projects";
+import { services } from "@/data/services";
 import { pageMetadata } from "@/lib/metadata";
+import { projectStructuredData } from "@/lib/structured-data";
 
 type ProjectPageProps = { params: Promise<{ slug: string }> };
 
@@ -23,14 +26,16 @@ export async function generateMetadata({ params }: ProjectPageProps): Promise<Me
   const project = projects.find((entry) => entry.slug === slug);
   if (!project) notFound();
 
-  const socialImage = project.cover.provenance === "stock" ? project.clientLogo : project.cover;
-  return pageMetadata(project.title, project.description, projectHref(project), socialImage);
+  const seo = project.seo ?? { title: `${project.title} | BELRWACAM Ltd`, description: project.description };
+  return pageMetadata(seo, projectHref(project), project.indexable !== false);
 }
 
 export default async function ProjectPage({ params }: ProjectPageProps) {
   const { slug } = await params;
   const project = projects.find((entry) => entry.slug === slug);
   if (!project) notFound();
+  const path = projectHref(project);
+  const relatedServices = services.items.filter(service => project.relatedServices?.includes(service.id));
 
   const facts = [
     ["Client", project.client],
@@ -43,8 +48,10 @@ export default async function ProjectPage({ params }: ProjectPageProps) {
 
   return (
     <>
+      <JsonLd data={projectStructuredData(project, path)} />
       <PageBanner
         title={project.title}
+        path={path}
         description={project.location ?? project.description}
         photo={project.cover}
         parent={{ label: "Projects", href: "/projects" }}
@@ -75,6 +82,13 @@ export default async function ProjectPage({ params }: ProjectPageProps) {
               </aside>
             </Reveal>
           </div>
+          {relatedServices.length > 0 && (
+            <nav className="related-services" aria-label="Related service areas">
+              {relatedServices.map(service => (
+                <Link className="text-link" key={service.id} href={`/services#${service.id}`}>{service.name}</Link>
+              ))}
+            </nav>
+          )}
         </div>
       </section>
 

@@ -6,10 +6,11 @@ import { PageBanner } from "@/components/sections/page-banner";
 import { Photo } from "@/components/ui/photo";
 import { Reveal } from "@/components/ui/reveal";
 import { company } from "@/data/company";
+import { primarySeo } from "@/data/seo";
 import { pageMetadata } from "@/lib/metadata";
 
 const description = company.description;
-export const metadata = pageMetadata("About Us", description, "/about", company.imagery.aboutBanner);
+export const metadata = pageMetadata(primarySeo.about, "/about");
 
 const valueIcons = [Handshake, CircleCheck, ScanFace, Lightbulb, Waypoints];
 
@@ -20,7 +21,7 @@ export default function About() {
 
   return (
     <>
-      <PageBanner title="About Us" description={description} photo={company.imagery.aboutBanner} />
+      <PageBanner title="About Us" path="/about" description={description} photo={company.imagery.aboutBanner} />
 
       <section className="section" aria-labelledby="company-overview">
         <div className="shell split">

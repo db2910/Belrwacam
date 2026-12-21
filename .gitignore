@@ -3,9 +3,11 @@
 /out/
 /coverage/
 /.env*
+!/.env.example
 /.vercel/
 *.tsbuildinfo
 next-env.d.ts
 *.log
 .DS_Store
 /review/screenshots/
+/review/seo/

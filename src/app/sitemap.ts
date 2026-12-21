@@ -1,8 +1,17 @@
 import type { MetadataRoute } from "next";
-import { company, navigation } from "@/data/company";
+import { navigation } from "@/data/company";
 import { projectHref, projects } from "@/data/projects";
+import { isIndexableDeployment } from "@/lib/deployment";
+import { siteUrl } from "@/lib/metadata";
 
 export default function sitemap(): MetadataRoute.Sitemap {
-  const paths = [...navigation.map(({ href }) => href), ...projects.map(projectHref)];
-  return paths.map((path) => ({ url: new URL(path, company.siteUrl).href }));
+  if (!isIndexableDeployment()) return [];
+
+  return [
+    ...navigation.map(({ href }) => ({ url: siteUrl(href) })),
+    ...projects.filter(project => project.indexable !== false).map(project => ({
+      url: siteUrl(projectHref(project)),
+      lastModified: project.lastModified,
+    })),
+  ];
 }

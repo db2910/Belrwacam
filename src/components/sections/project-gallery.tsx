@@ -8,6 +8,7 @@ import { Photo } from "@/components/ui/photo";
 
 export function ProjectGallery({ photos }: { photos: GalleryPhoto[] }) {
   const [index, setIndex] = useState(0);
+  const [isOpen, setIsOpen] = useState(false);
   const dialog = useRef<HTMLDialogElement>(null);
   const closeButton = useRef<HTMLButtonElement>(null);
   const opener = useRef<HTMLButtonElement>(null);
@@ -16,6 +17,7 @@ export function ProjectGallery({ photos }: { photos: GalleryPhoto[] }) {
   function openGallery(event: MouseEvent<HTMLButtonElement>, pictureIndex: number) {
     opener.current = event.currentTarget;
     setIndex(pictureIndex);
+    setIsOpen(true);
     dialog.current?.showModal();
     closeButton.current?.focus();
   }
@@ -37,7 +39,7 @@ export function ProjectGallery({ photos }: { photos: GalleryPhoto[] }) {
         {photos.map((photo, pictureIndex) => (
           <li key={photo.src} className={pictureIndex === 0 ? "gallery-item gallery-featured" : "gallery-item"}>
             <div className="gallery-visual">
-              <Photo photo={photo} sizes={pictureIndex === 0 ? "(min-width: 80rem) 1200px, 92vw" : "(min-width: 64rem) 33vw, (min-width: 36rem) 50vw, 100vw"} decorative />
+              <Photo photo={photo} sizes={pictureIndex === 0 ? "(min-width: 80rem) 1200px, 92vw" : "(min-width: 64rem) 33vw, (min-width: 36rem) 50vw, 100vw"} />
               <button className="gallery-thumb" type="button" aria-label={`View image ${pictureIndex + 1}: ${photo.alt}`} onClick={(event) => openGallery(event, pictureIndex)}>
                 <span className="gallery-expand"><Maximize2 size={18} aria-hidden="true" /></span>
               </button>
@@ -50,7 +52,10 @@ export function ProjectGallery({ photos }: { photos: GalleryPhoto[] }) {
         ref={dialog}
         className="lightbox"
         aria-labelledby="lightbox-title"
-        onClose={() => opener.current?.focus()}
+        onClose={() => {
+          setIsOpen(false);
+          opener.current?.focus();
+        }}
         onKeyDown={handleArrowKeys}
         onClick={(event) => {
           if (event.target === event.currentTarget) dialog.current?.close();
@@ -64,7 +69,7 @@ export function ProjectGallery({ photos }: { photos: GalleryPhoto[] }) {
             </button>
           </div>
           <figure className="lightbox-image" key={activePhoto.src}>
-            <Image src={activePhoto.src} alt={activePhoto.alt} fill sizes="(min-width: 90rem) 1350px, 96vw" />
+            {isOpen && <Image src={activePhoto.src} alt={activePhoto.alt} fill sizes="(min-width: 90rem) 1350px, 96vw" />}
           </figure>
           <div className="lightbox-bar lightbox-controls">
             {photos.length > 1 && (

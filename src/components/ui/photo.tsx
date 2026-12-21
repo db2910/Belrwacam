@@ -7,12 +7,14 @@ export function Photo({
   caption,
   preload = false,
   decorative = false,
+  onLoad,
 }: {
   photo: PhotoData;
   sizes: string;
   caption?: string;
   preload?: boolean;
   decorative?: boolean;
+  onLoad?: () => void;
 }) {
   return (
     <figure className="photo">
@@ -22,6 +24,7 @@ export function Photo({
         sizes={sizes}
         fill
         preload={preload}
+        onLoad={onLoad}
         style={{ objectPosition: photo.position }}
       />
       {caption && <figcaption>{caption}</figcaption>}

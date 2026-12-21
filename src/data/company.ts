@@ -101,7 +101,8 @@ export const enquiryTypes = [
 ] as const;
 
 export const quoteHref = "/contact?enquiry=quotation#enquiry-heading";
-export const operatingRegion = "Rwanda and Belgium";
+export const operatingCountries = ["Rwanda", "Belgium"] as const;
+export const operatingRegion = operatingCountries.join(" and ");
 
 const companyDescription = `BELRWACAM Ltd is a construction company based in Kigali, working in ${operatingRegion}.`;
 
@@ -212,7 +213,7 @@ export const company: Company = {
   cio: {
     name: "Clement Kanyemera",
     role: "Chief Information Officer",
-    portrait: { src: "/images/clement.jpeg", alt: "Portrait of Clement Kanyemera", position: "center 62%", provenance: "company" },
+    portrait: { src: "/images/about/clement-kanyemera-belrwacam-cio.webp", alt: "Portrait of Clement Kanyemera", position: "center 62%", provenance: "company" },
     headline: "Building today. Preparing for tomorrow.",
     messageStatus: "pending-approval",
     message: [

@@ -1,4 +1,5 @@
 import type { Photo } from "./company";
+import type { PageSeo } from "./seo";
 
 export interface Project {
   slug: string;
@@ -13,6 +14,10 @@ export interface Project {
   type?: string;
   location?: string;
   status?: string;
+  seo?: PageSeo;
+  indexable?: boolean;
+  lastModified?: string;
+  relatedServices?: string[];
   cover: Photo;
   gallery: GalleryPhoto[];
 }
@@ -62,6 +67,17 @@ export const featuredProject: Project = {
   category: "Commercial and Industrial Construction",
   type: "Warehouse Construction",
   location: "Nyonirima, Kinigi, Musanze District, Rwanda",
+  relatedServices: ["building", "civil"],
+  seo: {
+    title: "KKOG Warehouse Construction in Musanze | BELRWACAM",
+    description: "Discover BELRWACAM’s KKOG Rwanda warehouse construction project in Kinigi, Musanze, including roofing, external works, installations and building finishes.",
+    image: {
+      src: "/images/social/kkog-warehouse-case-study.jpg",
+      alt: "KKOG and BELRWACAM Ltd logos on the warehouse construction case study cover",
+      width: 1200,
+      height: 630,
+    },
+  },
   cover: {
     src: "/images/projects/kkog/warehouse-interior.webp",
     alt: "Open warehouse interior with white structural columns and roof lights",

@@ -12,7 +12,7 @@ export function ServiceGrid({ items }: { items: Service[] }) {
           <div className="service-content">
             <h3>{service.name}</h3>
             <p>{service.description}</p>
-            <ActionLink href={`/services#${service.id}`} variant="text" label={`Learn more about ${service.name.toLowerCase()}`}>Learn more</ActionLink>
+            <ActionLink href={`/services#${service.id}`} variant="text">Explore {service.name.toLowerCase()}</ActionLink>
           </div>
         </Reveal>
       ))}
