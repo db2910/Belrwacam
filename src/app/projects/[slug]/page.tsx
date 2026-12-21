@@ -4,7 +4,8 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ContactCta } from "@/components/sections/contact-cta";
 import { PageBanner } from "@/components/sections/page-banner";
-import { Photo } from "@/components/ui/photo";
+import { ProjectGallery } from "@/components/sections/project-gallery";
+import { Reveal } from "@/components/ui/reveal";
 import { projectHref, projects } from "@/data/projects";
 import { pageMetadata } from "@/lib/metadata";
 
@@ -38,40 +39,41 @@ export default async function ProjectPage({ params }: ProjectPageProps) {
         label="Project case study"
         caption={project.coverIsIllustrative ? "Illustrative photo" : undefined}
         decorative={false}
+        project
       />
 
       <section className="section">
         <div className="shell">
           <Link href="/projects" className="text-link back-link"><ArrowLeft size={17} aria-hidden="true" /> Back to Projects</Link>
           <div className="case-layout">
-            <div className="prose-content">
+            <Reveal className="prose-content" direction="left">
               <h2>Project overview</h2>
               {project.overview.map((paragraph) => <p key={paragraph}>{paragraph}</p>)}
               <h2>Scope of work</h2>
               {project.scope.length ? (
                 <ul>{project.scope.map((item) => <li key={item}>{item}</li>)}</ul>
               ) : <p>The scope of work is pending approval for publication.</p>}
-            </div>
-            <aside className="panel project-facts" aria-label="Project information">
-              <h2>Project information</h2>
-              <dl className="project-meta">
-                <div><dt>Client</dt><dd>{project.client}</dd></div>
-                {project.category && <div><dt>Category</dt><dd>{project.category}</dd></div>}
-                {project.location && <div><dt>Location</dt><dd>{project.location}</dd></div>}
-                {project.status && <div><dt>Status</dt><dd>{project.status}</dd></div>}
-              </dl>
-            </aside>
+            </Reveal>
+            <Reveal direction="right">
+              <aside className="panel project-facts" aria-label="Project information">
+                <h2>Project information</h2>
+                <dl className="project-meta">
+                  <div><dt>Client</dt><dd>{project.client}</dd></div>
+                  {project.category && <div><dt>Category</dt><dd>{project.category}</dd></div>}
+                  {project.location && <div><dt>Location</dt><dd>{project.location}</dd></div>}
+                  {project.status && <div><dt>Status</dt><dd>{project.status}</dd></div>}
+                </dl>
+              </aside>
+            </Reveal>
           </div>
         </div>
       </section>
 
       <section className="section section-soft" aria-labelledby="gallery">
         <div className="shell">
-          <div className="section-head"><h2 id="gallery">Project gallery</h2></div>
+          <Reveal className="section-head"><h2 id="gallery">Project gallery</h2></Reveal>
           {project.gallery.length > 0 ? (
-            <ul className="gallery-grid">
-              {project.gallery.map((photo) => <li key={photo.src}><Photo photo={photo} caption={photo.caption} sizes="(min-width: 64rem) 33vw, (min-width: 36rem) 50vw, 100vw" /></li>)}
-            </ul>
+            <ProjectGallery photos={project.gallery} />
           ) : (
             <div className="gallery-placeholder">
               <ImageIcon size={27} aria-hidden="true" />

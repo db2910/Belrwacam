@@ -14,10 +14,15 @@ interface LinkItem {
   href: string;
 }
 
+interface CompanyPrinciple {
+  title: string;
+  description: string;
+}
+
 interface Company {
   name: string;
   description: string;
-  introduction: string;
+  introduction: string[];
   overview: string[];
   siteUrl: string;
   brand: {
@@ -45,7 +50,11 @@ interface Company {
   vision: string;
   directionStatus: "provisional" | "confirmed";
   approachStatus: "provisional" | "confirmed";
-  approach: { title: string; description: string }[];
+  valuesStatus: "provisional" | "confirmed";
+  approach: CompanyPrinciple[];
+  constructionSteps: CompanyPrinciple[];
+  values: CompanyPrinciple[];
+  qualityAndSafety: CompanyPrinciple[];
   cio: {
     name?: string;
     role: string;
@@ -56,6 +65,8 @@ interface Company {
     hero: Photo;
     company: Photo;
     companyIsIllustrative: boolean;
+    coordination: Photo;
+    coordinationIsIllustrative: boolean;
     aboutBanner: Photo;
     servicesBanner: Photo;
     projectsBanner: Photo;
@@ -70,6 +81,14 @@ export const navigation = [
   { label: "Projects", href: "/projects" },
   { label: "Contact Us", href: "/contact" },
 ] as const satisfies readonly LinkItem[];
+
+export const enquiryTypes = [
+  { value: "general", label: "General enquiry" },
+  { value: "construction", label: "Construction project" },
+  { value: "quotation", label: "Request a quotation" },
+  { value: "partnership", label: "Partnership opportunity" },
+  { value: "other", label: "Other" },
+] as const;
 
 const hero: Photo = {
   src: "/images/home/hero.jpg",
@@ -86,10 +105,14 @@ const buildingSite: Photo = {
 export const company: Company = {
   name: "BELRWACAM Ltd",
   description: "BELRWACAM Ltd is a construction company based in Kigali, Rwanda.",
-  introduction: "Based in Kicukiro, BELRWACAM Ltd is a construction company whose proposed approach emphasizes careful planning, clear communication and attention to workmanship.",
+  introduction: [
+    "BELRWACAM Ltd is a construction company based in Kicukiro, Kigali. Its portfolio includes a project for KKOG Rwanda Ltd.",
+    "Our proposed approach starts with understanding the client’s requirements, then focuses on coordinating the work, considering site risks and reviewing what is delivered.",
+  ],
   overview: [
     "BELRWACAM Ltd is a construction company based in Kicukiro, Kigali, Rwanda. Its portfolio includes a project for KKOG Rwanda Ltd.",
-    "The proposed approach emphasizes clear communication and careful planning, with attention to workmanship, site safety and the responsibilities of each project.",
+    "The proposed service areas cover new buildings, civil works, improvements to existing properties and construction coordination. The scope of those services is pending company confirmation.",
+    "Our proposed approach is to agree the scope and responsibilities early, keep clients informed during construction and review the work before handover.",
   ],
   siteUrl: "https://www.belrwacam.com",
   brand: { wordmark: "BELRWACAM", descriptor: "CONSTRUCTION" },
@@ -105,12 +128,30 @@ export const company: Company = {
   vision: "To contribute to Rwanda’s built environment through responsible construction and the practical use of technology.",
   directionStatus: "provisional",
   approachStatus: "provisional",
+  valuesStatus: "provisional",
   approach: [
     { title: "Quality workmanship", description: "Set clear workmanship standards and check completed work against the agreed requirements." },
     { title: "Safety", description: "Plan for site risks and make safety a part of everyday decisions on site." },
-    { title: "Professionalism", description: "Clarify responsibilities, communicate decisions and raise issues early." },
-    { title: "Client satisfaction", description: "Discuss expectations at the outset and keep clients informed as work progresses." },
+    { title: "Project coordination", description: "Clarify who is responsible for each part of the work and raise scheduling or site issues early." },
+    { title: "Client communication", description: "Discuss expectations at the outset and explain how changes affect the scope or sequence of work." },
     { title: "Responsible project delivery", description: "Plan the use of materials, time and resources with care and consider how work affects its surroundings." },
+  ],
+  constructionSteps: [
+    { title: "Understand requirements", description: "Discuss the intended use, site conditions and practical constraints with the client." },
+    { title: "Plan and coordinate", description: "Agree the scope, responsibilities and sequence of work before construction begins." },
+    { title: "Carry out the work", description: "Coordinate site activities and discuss changes or issues as the work progresses." },
+    { title: "Review and hand over", description: "Check the work against the agreed scope and document any items to resolve at handover." },
+  ],
+  values: [
+    { title: "Integrity", description: "Explain what has been agreed, what has changed and which decisions are still open." },
+    { title: "Quality", description: "Define what finished work should meet and make time to review it." },
+    { title: "Accountability", description: "Give each decision and follow-up a clear owner." },
+    { title: "Innovation", description: "Use tools and methods that make information clearer or work easier to coordinate." },
+    { title: "Collaboration", description: "Involve clients and site teams early when their input can prevent rework." },
+  ],
+  qualityAndSafety: [
+    { title: "Check work at each stage", description: "Agree the requirements in advance and use inspections or reviews to identify issues before they carry over to later work." },
+    { title: "Address site risks early", description: "Consider access, equipment movement and the people using or working near a site when planning activities." },
   ],
   cio: {
     role: "Chief Information Officer",
@@ -124,10 +165,16 @@ export const company: Company = {
       position: "center 50%",
     },
     companyIsIllustrative: true,
-    aboutBanner: hero,
+    coordination: {
+      src: "/images/about/site-coordination.jpg",
+      alt: "Workers wearing hard hats at a construction site with safety barriers",
+      position: "center 53%",
+    },
+    coordinationIsIllustrative: true,
+    aboutBanner: buildingSite,
     servicesBanner: buildingSite,
-    projectsBanner: hero,
-    contactBanner: buildingSite,
+    projectsBanner: buildingSite,
+    contactBanner: hero,
   },
 };
 

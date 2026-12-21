@@ -1,4 +1,5 @@
 import { Photo } from "@/components/ui/photo";
+import { Reveal } from "@/components/ui/reveal";
 import type { Photo as PhotoData } from "@/data/company";
 
 export function PageBanner({
@@ -8,6 +9,7 @@ export function PageBanner({
   label,
   caption,
   decorative = true,
+  project = false,
 }: {
   title: string;
   description: string;
@@ -15,14 +17,17 @@ export function PageBanner({
   label?: string;
   caption?: string;
   decorative?: boolean;
+  project?: boolean;
 }) {
   return (
-    <section className="photo-banner page-banner">
+    <section className={project ? "photo-banner page-banner project-banner" : "photo-banner page-banner"}>
       <Photo photo={photo} sizes="100vw" preload decorative={decorative} caption={caption} />
       <div className="shell banner-content">
-        {label && <p className="eyebrow">{label}</p>}
-        <h1>{title}</h1>
-        <p className="banner-description">{description}</p>
+        <Reveal className="banner-heading" trigger="load">
+          {label && <p className="eyebrow">{label}</p>}
+          <h1>{title}</h1>
+        </Reveal>
+        <Reveal trigger="load" delay={0.08}><p className="banner-description">{description}</p></Reveal>
       </div>
     </section>
   );

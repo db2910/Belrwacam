@@ -6,13 +6,15 @@ export function ActionLink({
   href,
   children,
   variant = "primary",
+  label,
 }: {
   href: string;
   children: ReactNode;
   variant?: "primary" | "outline" | "text";
+  label?: string;
 }) {
   return (
-    <Link href={href} className={variant === "text" ? "text-link" : `button button-${variant}`}>
+    <Link href={href} aria-label={label} className={variant === "text" ? "text-link" : `button button-${variant}`}>
       {children}
       <ArrowRight aria-hidden="true" size={17} />
     </Link>

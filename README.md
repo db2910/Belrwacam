@@ -27,9 +27,22 @@ Run the type check after a build or development run to include the generated Nex
 - Edit `src/data/company.ts` for the company name, descriptions, navigation, logo, office details, contact information, social links, canonical domain and site imagery.
 - Set contact numbers with the display label and international number, for example `{ display: "...", international: "+250..." }` with the actual digits substituted. The telephone link uses `tel:`, the email link uses `mailto:` and the WhatsApp link uses the international digits. Enter WhatsApp only once that channel is confirmed. Add a verified Google Maps place link in `location.mapUrl` and hours in `contact.hours` if available.
 - Replace the proposed mission, vision and approach copy, then set `directionStatus` and `approachStatus` to `"confirmed"` as each is approved.
-- Edit `src/data/services.ts` to add, update or remove service entries. Use unique IDs and set the service content to `"confirmed"` after it has been approved.
+- Edit `company.approach`, `company.constructionSteps`, `company.values` and `company.qualityAndSafety` for the homepage and About Us. Set `valuesStatus` to `"confirmed"` after the values are approved.
+- Edit `src/data/services.ts` to manage service summaries, detailed overviews and activities. Use unique IDs because the homepage links to the service sections by ID. Set the service content to `"confirmed"` after it has been approved.
 - In `company.cio`, add the approved full name, set `portrait` to the approved image with a descriptive alt, and add approved paragraphs to the `message` array. The statement displays once the name and message are populated. The role is already set to Chief Information Officer.
 - Organization structured data lives in `src/app/layout.tsx`. Add any approved identifiers and contact fields there through the central company configuration.
+
+## Enquiry form preview
+
+The contact form validates required fields and email format in the browser. After validation it keeps the entries visible and explains that the enquiry has not been sent. It makes no submission request and does not persist field values. Enquiry options are configured in `enquiryTypes` in `src/data/company.ts`. Without JavaScript, visitors can use the office location link and any listed direct contact channels.
+
+Email service integration is future work. The client-side handler in `src/components/sections/enquiry-form.tsx` is the entry point for adding an approved submission flow. The map link opens a search for Kicukiro until an exact office location is confirmed.
+
+## Motion and gallery
+
+Motion for React adds short hero and scroll entrances through `src/components/ui/reveal.tsx`. Page content is visible in the prerendered HTML. CSS handles image and link hover effects, the mobile menu and the gallery dialog. Both layers respect the browser’s reduced-motion setting.
+
+Add approved photographs and optional captions to a project’s `gallery` array to enable thumbnails and the lightbox. The gallery supports previous and next controls, left and right arrow keys, Escape to close and focus restoration to the selected thumbnail.
 
 ## Replace photographs and branding
 
@@ -40,13 +53,14 @@ Save replacement files under `public/images`. The web path starts at `/images/`,
 | Approved light and dark background logos | `public/images/branding/logo.png`, `public/images/branding/logo-light.png` | `company.brand.logo`, `company.brand.lightLogo` |
 | Homepage and interior banners | `public/images/home/hero.jpg` | `company.imagery` |
 | Company photography | `public/images/about/company.jpg` | `company.imagery.company` |
+| Site coordination photography | `public/images/about/site-coordination.jpg` | `company.imagery.coordination` |
 | CIO portrait, ideally 4:5 | `public/images/about/cio.jpg` | `company.cio.portrait` |
 | Service photography | `public/images/services/` | Each service’s `image` |
 | Approved KKOG cover | `public/images/projects/kkog/cover.jpg` | `featuredProject.cover` |
 | Approved KKOG gallery | `public/images/projects/kkog/gallery-01.jpg`, `gallery-02.jpg`, and so on | `featuredProject.gallery` |
 | Approved favicon | `src/app/icon.png` | Next.js file convention |
 
-When replacing the logo, update `--brand`, `--brand-deep`, `--navy-muted` and the accent tokens in `src/app/globals.css` to match the approved palette, then check contrast. Set `company.imagery.companyIsIllustrative` to `false` after replacing the company photograph.
+When replacing the logo, update `--brand`, `--brand-deep`, `--navy-muted` and the accent tokens in `src/app/globals.css` to match the approved palette, then check contrast. Set the corresponding `company.imagery.companyIsIllustrative` or `company.imagery.coordinationIsIllustrative` flag to `false` after replacing each photo.
 
 ## Add a project
 
@@ -77,6 +91,7 @@ The local preview photos are available under the [Pexels license](https://www.pe
 | --- | --- |
 | `home/hero.jpg` | [Mike van Schoonderwalt](https://www.pexels.com/photo/construction-crane-on-a-building-site-5505125/) |
 | `about/company.jpg` | [Harrun Muhammad](https://www.pexels.com/fr-fr/photo/une-equipe-d-ingenieurs-examine-les-plans-de-construction-37198880/) |
+| `about/site-coordination.jpg` | [Boris Hamer](https://www.pexels.com/photo/two-workers-at-a-construction-site-14367425/) |
 | `services/building.jpg` | [Mike van Schoonderwalt](https://www.pexels.com/photo/construction-site-with-cranes-5505119/) |
 | `services/civil.jpg` | [Soft__Work__](https://www.pexels.com/photo/construction-workers-at-roadwork-site-with-machinery-31674013/) |
 | `services/renovation.jpg` | [Ksenia Chernaya](https://www.pexels.com/photo/handyman-installing-window-frame-with-drill-in-house-5691544/) |

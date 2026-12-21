@@ -1,6 +1,7 @@
 import { ContactCta } from "@/components/sections/contact-cta";
 import { PageBanner } from "@/components/sections/page-banner";
 import { ProjectFeature } from "@/components/sections/project-feature";
+import { Reveal } from "@/components/ui/reveal";
 import { company } from "@/data/company";
 import { projects } from "@/data/projects";
 import { pageMetadata } from "@/lib/metadata";
@@ -14,9 +15,9 @@ export default function ProjectsPage() {
       <PageBanner title="Projects" description={description} photo={company.imagery.projectsBanner} />
       <section className="section" aria-labelledby="portfolio">
         <div className="shell">
-          <div className="section-head">
-            <h2 id="portfolio">Project portfolio</h2>
-          </div>
+          <Reveal className="section-head">
+            <h2 id="portfolio">{projects.length === 1 ? "Featured project" : "Project portfolio"}</h2>
+          </Reveal>
           <div className="project-list">
             {projects.map((project) => <ProjectFeature key={project.slug} project={project} />)}
           </div>

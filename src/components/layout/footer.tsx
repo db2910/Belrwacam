@@ -1,10 +1,10 @@
-import { Mail, MapPin, Phone } from "lucide-react";
+import { ArrowUpRight, Mail, MapPin, MessageCircle, Phone } from "lucide-react";
 import Link from "next/link";
 import { Brand } from "@/components/ui/brand";
 import { company, navigation, officeLocation } from "@/data/company";
 
 export function Footer() {
-  const { email, phone } = company.contact;
+  const { email, phone, whatsapp } = company.contact;
 
   return (
     <footer className="site-footer">
@@ -24,8 +24,9 @@ export function Footer() {
               <span><MapPin size={17} aria-hidden="true" />{officeLocation}</span>
               {phone && <a href={`tel:${phone.international}`}><Phone size={17} aria-hidden="true" />{phone.display}</a>}
               {email && <a href={`mailto:${email}`}><Mail size={17} aria-hidden="true" />{email}</a>}
+              {whatsapp && <a href={`https://wa.me/${whatsapp.international.slice(1)}`}><MessageCircle size={17} aria-hidden="true" />WhatsApp</a>}
             </address>
-            <Link className="footer-contact" href="/contact">Office information</Link>
+            <Link className="footer-contact" href="/contact">Contact the office <ArrowUpRight size={15} aria-hidden="true" /></Link>
             {company.socialLinks.length > 0 && (
               <ul aria-label="Social media">
                 {company.socialLinks.map(({ href, label }) => <li key={href}><a href={href}>{label}</a></li>)}

@@ -1,0 +1,50 @@
+"use client";
+
+import { domAnimation, LazyMotion, useReducedMotion } from "motion/react";
+import * as m from "motion/react-m";
+import type { ReactNode } from "react";
+
+export function MotionProvider({ children }: { children: ReactNode }) {
+  return <LazyMotion features={domAnimation} strict>{children}</LazyMotion>;
+}
+
+export function Reveal({
+  as = "div",
+  className,
+  children,
+  direction = "up",
+  delay = 0,
+  trigger = "viewport",
+}: {
+  as?: "div" | "li";
+  className?: string;
+  children: ReactNode;
+  direction?: "up" | "left" | "right";
+  delay?: number;
+  trigger?: "viewport" | "load";
+}) {
+  const reducedMotion = useReducedMotion();
+  const Element = as === "li" ? m.li : m.div;
+  const offset = {
+    up: { y: [14, 0] },
+    left: { x: [-15, 0] },
+    right: { x: [15, 0] },
+  }[direction];
+  const animation = {
+    ...offset,
+    opacity: [trigger === "load" ? 0.92 : 0.82, 1],
+    transition: { duration: 0.48, delay, ease: "easeOut" as const },
+  };
+
+  return (
+    <Element
+      className={className}
+      initial={false}
+      animate={!reducedMotion && trigger === "load" ? animation : undefined}
+      whileInView={!reducedMotion && trigger === "viewport" ? animation : undefined}
+      viewport={{ once: true, amount: "some" }}
+    >
+      {children}
+    </Element>
+  );
+}

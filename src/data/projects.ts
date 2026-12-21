@@ -12,16 +12,19 @@ export interface Project {
   status?: string;
   cover: Photo;
   coverIsIllustrative?: boolean;
-  gallery: (Photo & { caption?: string })[];
+  gallery: GalleryPhoto[];
 }
+
+export type GalleryPhoto = Photo & { caption?: string };
 
 export const featuredProject: Project = {
   slug: "kkog-rwanda",
   title: "KKOG Rwanda",
   client: "KKOG Rwanda Ltd",
-  description: "A project for KKOG Rwanda Ltd. The scope of work and project photographs are pending approval.",
+  description: "BELRWACAM Ltd’s featured portfolio entry is a project for KKOG Rwanda Ltd. The case study identifies the client. The scope of work and project photography are pending approval.",
   overview: [
-    "KKOG Rwanda Ltd is the client for this project. A fuller overview will be added when the project details are approved for publication.",
+    "BELRWACAM Ltd’s portfolio includes this project for KKOG Rwanda Ltd.",
+    "The project overview and scope are awaiting approval for publication.",
   ],
   scope: [],
   cover: {

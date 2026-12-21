@@ -39,7 +39,13 @@ export function Header() {
   }, [open]);
 
   return (
-    <header className="site-header" ref={header}>
+    <header
+      className="site-header"
+      ref={header}
+      onBlur={(event) => {
+        if (open && event.relatedTarget && !event.currentTarget.contains(event.relatedTarget)) setOpen(false);
+      }}
+    >
       <div className="utility">
         <div className="shell utility-inner">
           <span><MapPin size={14} aria-hidden="true" />{officeLocation}</span>
@@ -73,7 +79,10 @@ export function Header() {
                   className={href === "/contact" ? "nav-contact" : "nav-link"}
                   data-active={active}
                   aria-current={active ? (pathname === href ? "page" : "location") : undefined}
-                  onClick={() => setOpen(false)}
+                  onClick={() => {
+                    if (open && href === pathname) menuButton.current?.focus();
+                    setOpen(false);
+                  }}
                 >
                   {label}
                   {href === "/contact" && <ArrowUpRight size={16} aria-hidden="true" />}
