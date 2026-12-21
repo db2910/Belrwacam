@@ -8,7 +8,7 @@ import { Reveal } from "@/components/ui/reveal";
 import { company } from "@/data/company";
 import { pageMetadata } from "@/lib/metadata";
 
-const description = "Get to know BELRWACAM Ltd, a construction company based in Kigali, Rwanda.";
+const description = company.description;
 export const metadata = pageMetadata("About Us", description, "/about", company.imagery.aboutBanner);
 
 const valueIcons = [Handshake, CircleCheck, ScanFace, Lightbulb, Waypoints];

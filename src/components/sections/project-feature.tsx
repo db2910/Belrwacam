@@ -1,16 +1,22 @@
+import Image from "next/image";
 import { ActionLink } from "@/components/ui/action-link";
 import { Photo } from "@/components/ui/photo";
 import { Reveal } from "@/components/ui/reveal";
 import { projectHref, type Project } from "@/data/projects";
 
 export function ProjectFeature({ project }: { project: Project }) {
+  const { clientLogo } = project;
+
   return (
     <article className="project-feature">
-      <Reveal className="project-cover" direction="left">
-        <Photo
-          photo={project.cover}
-          sizes="(min-width: 48rem) 62vw, 100vw"
-        />
+      <Reveal className={clientLogo ? "project-cover project-cover-logo" : "project-cover"} direction="left">
+        {clientLogo ? (
+          <div className="project-feature-logo">
+            <Image src={clientLogo.src} alt={clientLogo.alt} fill sizes="(min-width: 48rem) 288px, 46vw" />
+          </div>
+        ) : (
+          <Photo photo={project.cover} sizes="(min-width: 48rem) 62vw, 100vw" />
+        )}
       </Reveal>
       <Reveal className="project-summary" direction="right">
         <h3>{project.title}</h3>
@@ -22,7 +28,7 @@ export function ProjectFeature({ project }: { project: Project }) {
           {project.status && <div><dt>Status</dt><dd>{project.status}</dd></div>}
         </dl>
         <ActionLink href={projectHref(project)}>View project details</ActionLink>
-        {project.cover.provenance === "stock" && <p className="photo-context">The photograph shows a warehouse at another site.</p>}
+        {!clientLogo && project.cover.provenance === "stock" && <p className="photo-context">The photograph shows a warehouse at another site.</p>}
       </Reveal>
     </article>
   );

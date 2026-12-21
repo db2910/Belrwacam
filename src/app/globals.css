@@ -112,9 +112,8 @@ address { font-style: normal; }
 .site-header { position: sticky; z-index: 5; top: 0; transition: box-shadow 220ms ease; }
 .site-header[data-scrolled="true"] { box-shadow: 0 0.4rem 1rem #1517191e; }
 .utility { background: var(--brand); color: #e3eaf2; font-size: 0.76rem; }
-.utility-inner { @apply flex items-center justify-between; min-height: 2.1rem; gap: 0.5rem; }
-.utility :where(span, a) { @apply inline-flex items-center; gap: 0.44rem; }
-.utility a:hover { text-decoration: underline; text-underline-offset: 0.2em; }
+.utility-inner { @apply flex items-center; min-height: 2.1rem; }
+.utility-inner > span { @apply inline-flex items-center; gap: 0.44rem; }
 .utility svg { color: var(--accent); flex-shrink: 0; }
 .header-main { background: var(--white); border-bottom: 1px solid var(--line); }
 .header-inner { @apply flex items-center justify-between; min-height: 4.5rem; gap: 1rem; }
@@ -222,6 +221,9 @@ address { font-style: normal; }
 .project-list { display: grid; gap: 1.5rem; }
 .project-feature { display: grid; border-radius: var(--radius); overflow: hidden; background: var(--brand); color: var(--white); }
 .project-cover { min-height: 0; aspect-ratio: 1.58; }
+.project-cover-logo { display: grid; place-items: center; background: #000; }
+.project-feature-logo { position: relative; width: min(50%, 18rem); aspect-ratio: 1; }
+.project-feature-logo img { object-fit: contain; }
 .project-summary { align-self: center; padding: clamp(1.5rem, 4vw, 4.25rem); }
 .project-summary h3 { font-size: clamp(1.9rem, 3.4vw, 3.2rem); }
 .project-summary > p { color: #e2e9f2; margin-top: 0.8rem; }
@@ -585,9 +587,6 @@ html:has(.lightbox[open]) { overflow: hidden; }
   .photo-banner > .photo::after, .hero-images::after { background: linear-gradient(90deg, #151719f2, #151719ce 70%, #1517199c); }
   .intro-split .media-frame { order: 1; }
   .site-footer .footer-about { border-bottom: 1px solid #ffffff30; padding-bottom: 1.35rem; }
-}
-@media (max-width: 24rem) {
-  .utility-right { display: none !important; }
 }
 @media (max-width: 35.99rem) {
   .footer-columns { grid-template-columns: minmax(0, 0.75fr) minmax(0, 1.25fr); gap: 1.35rem 1rem; }

@@ -1,6 +1,6 @@
 # BELRWACAM Ltd
 
-A corporate website for a construction company based in Kicukiro, Kigali, Rwanda. The five primary pages and the KKOG Rwanda case study are prerendered by Next.js. Vercel can serve the site and optimize its local images using the standard Next.js integration.
+A corporate website for a construction company based in Kicukiro, Kigali, and operating in Rwanda and Belgium. The five primary pages and the KKOG Rwanda case study are prerendered by Next.js. Vercel can serve the site and optimize its local images using the standard Next.js integration.
 
 ## Development
 

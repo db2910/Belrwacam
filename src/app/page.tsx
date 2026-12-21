@@ -7,21 +7,21 @@ import { ServiceGrid } from "@/components/sections/service-grid";
 import { ActionLink } from "@/components/ui/action-link";
 import { Photo } from "@/components/ui/photo";
 import { Reveal } from "@/components/ui/reveal";
-import { company, quoteHref } from "@/data/company";
+import { company, operatingRegion, quoteHref } from "@/data/company";
 import { featuredProject } from "@/data/projects";
 import { services } from "@/data/services";
 import { pageMetadata } from "@/lib/metadata";
 
 export const metadata = pageMetadata(
-  "Construction Company in Kigali",
-  "Get to know BELRWACAM Ltd, a construction company in Kigali, Rwanda, and explore its warehouse construction work for KKOG Rwanda.",
+  `Construction in ${operatingRegion}`,
+  `${company.description} Explore its warehouse construction work for KKOG Rwanda.`,
   "/",
 );
 
 export default function Home() {
   return (
     <>
-      <HomeHero slides={company.heroSlides} quoteHref={quoteHref} />
+      <HomeHero slides={company.heroSlides} quoteHref={quoteHref} operatingRegion={operatingRegion} />
       <section className="section" aria-labelledby="home-intro">
         <div className="shell split intro-split">
           <Reveal className="media-frame" direction="left">

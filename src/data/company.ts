@@ -101,6 +101,9 @@ export const enquiryTypes = [
 ] as const;
 
 export const quoteHref = "/contact?enquiry=quotation#enquiry-heading";
+export const operatingRegion = "Rwanda and Belgium";
+
+const companyDescription = `BELRWACAM Ltd is a construction company based in Kigali, working in ${operatingRegion}.`;
 
 const hero: Photo = {
   src: "/images/home/hero.jpg",
@@ -125,13 +128,13 @@ const coordination: Photo = {
 
 export const company: Company = {
   name: "BELRWACAM Ltd",
-  description: "BELRWACAM Ltd is a construction company based in Kigali, Rwanda.",
+  description: companyDescription,
   introduction: [
-    "BELRWACAM Ltd is a construction company based in Kicukiro, Kigali. We carried out construction works for the KKOG Rwanda warehouse in Kinigi, Musanze District.",
+    `BELRWACAM Ltd is based in Kicukiro, Kigali, and undertakes construction work in ${operatingRegion}. We carried out construction works for the KKOG Rwanda warehouse in Kinigi, Musanze District.`,
     "That project covered roofing, architectural installations, drainage, electrical and plumbing work, and site finishes. Explore the case study to see the scope of our work.",
   ],
   overview: [
-    "BELRWACAM Ltd is a construction company based in Kicukiro, Kigali, Rwanda. We carried out construction works for the KKOG Rwanda warehouse in Kinigi, following the client’s engineering designs and technical specifications.",
+    `BELRWACAM Ltd is based in Kicukiro, Kigali, and undertakes construction work in ${operatingRegion}. We carried out construction works for the KKOG Rwanda warehouse in Kinigi, following the client’s engineering designs and technical specifications.`,
     "The proposed service areas cover new buildings, civil works, improvements to existing properties and construction coordination. The scope of those services is pending company confirmation.",
     "Our proposed approach is to agree the scope and responsibilities early, keep clients informed during construction and review the work before handover.",
   ],
@@ -203,7 +206,7 @@ export const company: Company = {
     { question: "Can I view examples of previous construction projects?", answer: "The KKOG Rwanda warehouse case study describes the work BELRWACAM carried out in Kinigi, Musanze District.", link: { label: "Read the project case study", href: "/projects/kkog-rwanda" } },
   ],
   heroSlides: [
-    { title: "Building with quality and purpose.", description: "BELRWACAM Ltd is a construction company based in Kigali, Rwanda. Explore our work and talk to us about your project.", photo: hero },
+    { title: "Building with quality and purpose.", description: `${companyDescription} Explore our work and talk to us about your project.`, photo: hero },
     { title: "Bringing projects to life.", description: "See the scope of the work we carried out for the KKOG Rwanda warehouse in Kinigi, Musanze District.", photo: coordination },
   ],
   cio: {

@@ -35,12 +35,13 @@ export function Reveal({
     opacity: [trigger === "load" ? 0.92 : 0.82, 1],
     transition: { duration: 0.48, delay, ease: "easeOut" as const },
   };
+  const entrance = reducedMotion ? { opacity: 1, x: 0, y: 0 } : animation;
 
   return (
     <Element
       className={className}
       initial={false}
-      animate={!reducedMotion && trigger === "load" ? animation : undefined}
+      animate={trigger === "load" ? entrance : undefined}
       whileInView={!reducedMotion && trigger === "viewport" ? animation : undefined}
       viewport={{ once: true, amount: "some" }}
     >

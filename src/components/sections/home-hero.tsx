@@ -13,9 +13,11 @@ const rotationInterval = 8000;
 export function HomeHero({
   slides,
   quoteHref,
+  operatingRegion,
 }: {
   slides: readonly [HeroSlide, ...HeroSlide[]];
   quoteHref: string;
+  operatingRegion: string;
 }) {
   const visibleSlides = slides.slice(0, 3);
   const [index, setIndex] = useState(0);
@@ -45,7 +47,7 @@ export function HomeHero({
     <section
       ref={hero}
       className="photo-banner home-hero"
-      aria-label="Construction in Rwanda"
+      aria-label={`Construction in ${operatingRegion}`}
       aria-roledescription={count > 1 ? "carousel" : undefined}
       onFocusCapture={event => {
         if (!event.currentTarget.contains(event.relatedTarget) && !event.target.closest(".hero-pause")) setPaused(true);
@@ -61,9 +63,9 @@ export function HomeHero({
         ))}
       </div>
       <div className="shell banner-content">
-        <div className="hero-copy" aria-live={autoplay ? "off" : "polite"} aria-atomic="true">
+        <div className="hero-copy" aria-live={paused ? "polite" : "off"} aria-atomic="true">
           <Reveal className="hero-heading" trigger="load" key={slide.title}>
-            <p className="eyebrow">Construction in Rwanda</p>
+            <p className="eyebrow">Construction in {operatingRegion}</p>
             <h1>{slide.title}</h1>
           </Reveal>
           <Reveal trigger="load" delay={0.08} key={slide.description}>
@@ -81,12 +83,10 @@ export function HomeHero({
             <button type="button" aria-label="Previous slide" onClick={() => navigate(index - 1)}><ArrowLeft aria-hidden="true" size={19} /></button>
             <span className="hero-position" aria-label={`Slide ${index + 1} of ${count}`}>{index + 1} / {count}</span>
             <button type="button" aria-label="Next slide" onClick={() => navigate(index + 1)}><ArrowRight aria-hidden="true" size={19} /></button>
-            {!reducedMotion && (
-              <button className="hero-pause" type="button" aria-label={paused ? "Play slideshow" : "Pause slideshow"} onClick={() => setPaused(!paused)}>
-                {paused ? <Play aria-hidden="true" size={16} /> : <Pause aria-hidden="true" size={16} />}
-                <span>{paused ? "Play" : "Pause"}</span>
-              </button>
-            )}
+            <button className="hero-pause" type="button" aria-label={paused ? "Play slideshow" : "Pause slideshow"} onClick={() => setPaused(!paused)}>
+              {paused ? <Play aria-hidden="true" size={16} /> : <Pause aria-hidden="true" size={16} />}
+              <span>{paused ? "Play" : "Pause"}</span>
+            </button>
           </div>
         </div>
       )}

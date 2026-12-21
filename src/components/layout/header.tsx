@@ -5,7 +5,7 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
 import { Brand } from "@/components/ui/brand";
-import { company, navigation, officeLocation, quoteHref } from "@/data/company";
+import { navigation, officeLocation, quoteHref } from "@/data/company";
 
 export function Header() {
   const pathname = usePathname();
@@ -67,9 +67,6 @@ export function Header() {
         <div className="utility">
           <div className="shell utility-inner">
             <span><MapPin size={14} aria-hidden="true" />{officeLocation}</span>
-            {company.contact.phone ? (
-              <a href={`tel:${company.contact.phone.international}`}>{company.contact.phone.display}</a>
-            ) : <Link className="utility-right" href="/contact">Office information <ArrowUpRight size={13} aria-hidden="true" /></Link>}
           </div>
         </div>
 

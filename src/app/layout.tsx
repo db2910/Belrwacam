@@ -3,7 +3,7 @@ import { Inter } from "next/font/google";
 import { Footer } from "@/components/layout/footer";
 import { Header } from "@/components/layout/header";
 import { MotionProvider } from "@/components/ui/reveal";
-import { company } from "@/data/company";
+import { company, operatingRegion } from "@/data/company";
 import "./globals.css";
 
 const inter = Inter({ subsets: ["latin"], display: "swap", variable: "--font-inter" });
@@ -27,6 +27,7 @@ const organization = {
     addressLocality: company.location.city,
     addressCountry: company.location.countryCode,
   },
+  areaServed: operatingRegion,
 };
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
