@@ -1,0 +1,42 @@
+import { Mail, MapPin, Phone } from "lucide-react";
+import Link from "next/link";
+import { Brand } from "@/components/ui/brand";
+import { company, navigation, officeLocation } from "@/data/company";
+
+export function Footer() {
+  const { email, phone } = company.contact;
+
+  return (
+    <footer className="site-footer">
+      <div className="shell">
+        <div className="footer-columns">
+          <div className="footer-about">
+            <Brand inverse />
+            <p>{company.description}</p>
+          </div>
+          <nav aria-label="Footer navigation">
+            <h2>Explore</h2>
+            <ul>{navigation.map(({ href, label }) => <li key={href}><Link href={href}>{label}</Link></li>)}</ul>
+          </nav>
+          <div>
+            <h2>Contact</h2>
+            <address>
+              <span><MapPin size={17} aria-hidden="true" />{officeLocation}</span>
+              {phone && <a href={`tel:${phone.international}`}><Phone size={17} aria-hidden="true" />{phone.display}</a>}
+              {email && <a href={`mailto:${email}`}><Mail size={17} aria-hidden="true" />{email}</a>}
+            </address>
+            <Link className="footer-contact" href="/contact">Office information</Link>
+            {company.socialLinks.length > 0 && (
+              <ul aria-label="Social media">
+                {company.socialLinks.map(({ href, label }) => <li key={href}><a href={href}>{label}</a></li>)}
+              </ul>
+            )}
+          </div>
+        </div>
+        <div className="footer-bottom">
+          <small>© {new Date().getFullYear()} {company.name}. All rights reserved.</small>
+        </div>
+      </div>
+    </footer>
+  );
+}
