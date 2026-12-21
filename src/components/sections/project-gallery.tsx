@@ -35,11 +35,14 @@ export function ProjectGallery({ photos }: { photos: GalleryPhoto[] }) {
     <>
       <ul className="gallery-grid">
         {photos.map((photo, pictureIndex) => (
-          <li key={photo.src} className="gallery-item">
-            <Photo photo={photo} caption={photo.caption} sizes="(min-width: 64rem) 33vw, (min-width: 36rem) 50vw, 100vw" decorative />
-            <button className="gallery-thumb" type="button" aria-label={`View image ${pictureIndex + 1}: ${photo.alt}`} onClick={(event) => openGallery(event, pictureIndex)}>
-              <span className="gallery-expand"><Maximize2 size={18} aria-hidden="true" /></span>
-            </button>
+          <li key={photo.src} className={pictureIndex === 0 ? "gallery-item gallery-featured" : "gallery-item"}>
+            <div className="gallery-visual">
+              <Photo photo={photo} sizes={pictureIndex === 0 ? "(min-width: 80rem) 1200px, 92vw" : "(min-width: 64rem) 33vw, (min-width: 36rem) 50vw, 100vw"} decorative />
+              <button className="gallery-thumb" type="button" aria-label={`View image ${pictureIndex + 1}: ${photo.alt}`} onClick={(event) => openGallery(event, pictureIndex)}>
+                <span className="gallery-expand"><Maximize2 size={18} aria-hidden="true" /></span>
+              </button>
+            </div>
+            {photo.caption && <p className="gallery-caption">{photo.caption}</p>}
           </li>
         ))}
       </ul>
@@ -55,13 +58,13 @@ export function ProjectGallery({ photos }: { photos: GalleryPhoto[] }) {
       >
         <div className="lightbox-inner">
           <div className="lightbox-bar">
-            <h3 id="lightbox-title">Project photographs</h3>
+            <h3 id="lightbox-title">Warehouse gallery</h3>
             <button ref={closeButton} type="button" className="lightbox-button" aria-label="Close gallery" onClick={() => dialog.current?.close()}>
               <X aria-hidden="true" size={22} />
             </button>
           </div>
           <figure className="lightbox-image" key={activePhoto.src}>
-            <Image src={activePhoto.src} alt={activePhoto.alt} fill sizes="(min-width: 64rem) 960px, 92vw" />
+            <Image src={activePhoto.src} alt={activePhoto.alt} fill sizes="(min-width: 90rem) 1350px, 96vw" />
           </figure>
           <div className="lightbox-bar lightbox-controls">
             {photos.length > 1 && (

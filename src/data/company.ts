@@ -2,6 +2,7 @@ export interface Photo {
   src: `/images/${string}`;
   alt: string;
   position?: string;
+  provenance?: "company" | "stock";
 }
 
 export interface ContactNumber {
@@ -19,6 +20,12 @@ interface CompanyPrinciple {
   description: string;
 }
 
+export interface HeroSlide {
+  title: string;
+  description: string;
+  photo: Photo;
+}
+
 interface Company {
   name: string;
   description: string;
@@ -29,7 +36,6 @@ interface Company {
     wordmark: string;
     descriptor: string;
     logo?: Photo;
-    lightLogo?: Photo;
   };
   location: {
     district: string;
@@ -41,6 +47,7 @@ interface Company {
   };
   contact: {
     phone?: ContactNumber;
+    alternatePhone?: ContactNumber;
     email?: string;
     whatsapp?: ContactNumber;
     hours?: string;
@@ -55,18 +62,21 @@ interface Company {
   constructionSteps: CompanyPrinciple[];
   values: CompanyPrinciple[];
   qualityAndSafety: CompanyPrinciple[];
+  sectors: (CompanyPrinciple & { image: Photo; projectLink: LinkItem })[];
+  faqs: { question: string; answer: string; link?: LinkItem }[];
+  heroSlides: readonly [HeroSlide, ...HeroSlide[]];
   cio: {
     name?: string;
     role: string;
     portrait?: Photo;
+    headline: string;
+    messageStatus: "pending-approval" | "approved";
     message: string[];
   };
   imagery: {
     hero: Photo;
     company: Photo;
-    companyIsIllustrative: boolean;
     coordination: Photo;
-    coordinationIsIllustrative: boolean;
     aboutBanner: Photo;
     servicesBanner: Photo;
     projectsBanner: Photo;
@@ -90,39 +100,57 @@ export const enquiryTypes = [
   { value: "other", label: "Other" },
 ] as const;
 
+export const quoteHref = "/contact?enquiry=quotation#enquiry-heading";
+
 const hero: Photo = {
   src: "/images/home/hero.jpg",
   alt: "Tower crane and scaffolding at a construction site",
   position: "center 53%",
+  provenance: "stock",
 };
 
 const buildingSite: Photo = {
   src: "/images/services/building.jpg",
   alt: "Construction cranes above a partially built structure",
   position: "center 59%",
+  provenance: "stock",
+};
+
+const coordination: Photo = {
+  src: "/images/about/site-coordination.jpg",
+  alt: "Workers wearing hard hats at a construction site with safety barriers",
+  position: "center 53%",
+  provenance: "stock",
 };
 
 export const company: Company = {
   name: "BELRWACAM Ltd",
   description: "BELRWACAM Ltd is a construction company based in Kigali, Rwanda.",
   introduction: [
-    "BELRWACAM Ltd is a construction company based in Kicukiro, Kigali. Its portfolio includes a project for KKOG Rwanda Ltd.",
-    "Our proposed approach starts with understanding the client’s requirements, then focuses on coordinating the work, considering site risks and reviewing what is delivered.",
+    "BELRWACAM Ltd is a construction company based in Kicukiro, Kigali. We carried out construction works for the KKOG Rwanda warehouse in Kinigi, Musanze District.",
+    "That project covered roofing, architectural installations, drainage, electrical and plumbing work, and site finishes. Explore the case study to see the scope of our work.",
   ],
   overview: [
-    "BELRWACAM Ltd is a construction company based in Kicukiro, Kigali, Rwanda. Its portfolio includes a project for KKOG Rwanda Ltd.",
+    "BELRWACAM Ltd is a construction company based in Kicukiro, Kigali, Rwanda. We carried out construction works for the KKOG Rwanda warehouse in Kinigi, following the client’s engineering designs and technical specifications.",
     "The proposed service areas cover new buildings, civil works, improvements to existing properties and construction coordination. The scope of those services is pending company confirmation.",
     "Our proposed approach is to agree the scope and responsibilities early, keep clients informed during construction and review the work before handover.",
   ],
   siteUrl: "https://www.belrwacam.com",
-  brand: { wordmark: "BELRWACAM", descriptor: "CONSTRUCTION" },
+  brand: {
+    wordmark: "BELRWACAM",
+    descriptor: "CONSTRUCTION",
+    logo: { src: "/images/branding/belrwacam-logo.webp", alt: "BELRWACAM Ltd logo", provenance: "company" },
+  },
   location: {
     district: "Kicukiro",
     city: "Kigali",
     country: "Rwanda",
     countryCode: "RW",
   },
-  contact: {},
+  contact: {
+    phone: { display: "+250 788 445 473", international: "+250788445473" },
+    alternatePhone: { display: "+250 785 924 550", international: "+250785924550" },
+  },
   socialLinks: [],
   mission: "To carry out construction work with care, clear communication and attention to the needs of each client.",
   vision: "To contribute to Rwanda’s built environment through responsible construction and the practical use of technology.",
@@ -137,10 +165,10 @@ export const company: Company = {
     { title: "Responsible project delivery", description: "Plan the use of materials, time and resources with care and consider how work affects its surroundings." },
   ],
   constructionSteps: [
-    { title: "Understand requirements", description: "Discuss the intended use, site conditions and practical constraints with the client." },
-    { title: "Plan and coordinate", description: "Agree the scope, responsibilities and sequence of work before construction begins." },
-    { title: "Carry out the work", description: "Coordinate site activities and discuss changes or issues as the work progresses." },
-    { title: "Review and hand over", description: "Check the work against the agreed scope and document any items to resolve at handover." },
+    { title: "Consultation and requirements", description: "Discuss the intended use, site conditions and practical constraints with the client." },
+    { title: "Planning and coordination", description: "Agree the scope, responsibilities and sequence of work before construction begins." },
+    { title: "Construction and execution", description: "Coordinate site activities and discuss changes or issues as the work progresses." },
+    { title: "Quality review and handover", description: "Check the work against the agreed scope and document any items to resolve at handover." },
   ],
   values: [
     { title: "Integrity", description: "Explain what has been agreed, what has changed and which decisions are still open." },
@@ -150,12 +178,45 @@ export const company: Company = {
     { title: "Collaboration", description: "Involve clients and site teams early when their input can prevent rework." },
   ],
   qualityAndSafety: [
-    { title: "Check work at each stage", description: "Agree the requirements in advance and use inspections or reviews to identify issues before they carry over to later work." },
-    { title: "Address site risks early", description: "Consider access, equipment movement and the people using or working near a site when planning activities." },
+    { title: "Workmanship and technical specifications", description: "Use the agreed drawings and specifications to guide the work. Review completed stages before starting work that would make them difficult to inspect." },
+    { title: "Safe, responsible site management", description: "Plan access, equipment movement and site activities with workers and people nearby in mind." },
+    { title: "Project coordination", description: "Clarify responsibilities, coordinate trades and discuss changes with the client before they affect the work." },
+  ],
+  sectors: [
+    {
+      title: "Industrial construction",
+      description: "Our work on the KKOG Rwanda warehouse included roofing, architectural installations, building services and improvements to the surrounding site.",
+      image: {
+        src: "/images/projects/kkog/steel-framework.webp",
+        alt: "Layers of steel beams inside an industrial building",
+        position: "center 40%",
+        provenance: "stock",
+      },
+      projectLink: { label: "See the warehouse case study", href: "/projects/kkog-rwanda" },
+    },
+  ],
+  faqs: [
+    { question: "How can I request a construction quotation?", answer: "Call our office with the project location, the work you need and any drawings or specifications you can share. The quotation form can help you prepare those details in your browser.", link: { label: "Open the quotation form", href: quoteHref } },
+    { question: "What types of projects does BELRWACAM undertake?", answer: "Our portfolio includes industrial warehouse construction. Contact the office to discuss whether the work you have in mind fits the company’s current capabilities.", link: { label: "Explore our service areas", href: "/services" } },
+    { question: "How can I discuss my project requirements?", answer: "Use the telephone numbers on the Contact Us page. It helps to have the site location, intended use, scope and preferred timing ready.", link: { label: "View contact details", href: "/contact" } },
+    { question: "Where is BELRWACAM located?", answer: "BELRWACAM Ltd is based in Kicukiro, Kigali, Rwanda. The Contact Us page links to Kicukiro on Google Maps.", link: { label: "View office location", href: "/contact" } },
+    { question: "Can I view examples of previous construction projects?", answer: "The KKOG Rwanda warehouse case study describes the work BELRWACAM carried out in Kinigi, Musanze District.", link: { label: "Read the project case study", href: "/projects/kkog-rwanda" } },
+  ],
+  heroSlides: [
+    { title: "Building with quality and purpose.", description: "BELRWACAM Ltd is a construction company based in Kigali, Rwanda. Explore our work and talk to us about your project.", photo: hero },
+    { title: "Bringing projects to life.", description: "See the scope of the work we carried out for the KKOG Rwanda warehouse in Kinigi, Musanze District.", photo: coordination },
   ],
   cio: {
+    name: "Clement Kanyemera",
     role: "Chief Information Officer",
-    message: [],
+    portrait: { src: "/images/clement.jpeg", alt: "Portrait of Clement Kanyemera", position: "center 62%", provenance: "company" },
+    headline: "Building today. Preparing for tomorrow.",
+    messageStatus: "pending-approval",
+    message: [
+      "At BELRWACAM, we believe that the future of construction lies in combining quality workmanship with innovation, effective management and the responsible use of technology.",
+      "Our focus is on creating an environment where technology supports better planning, strengthens collaboration and improves the way we deliver projects. From construction site operations to organizational management, we continuously seek opportunities to improve efficiency, transparency and decision-making.",
+      "As we grow, our commitment remains to deliver reliable construction solutions, build lasting relationships with our clients and contribute to Rwanda's developing infrastructure.",
+    ],
   },
   imagery: {
     hero,
@@ -163,17 +224,17 @@ export const company: Company = {
       src: "/images/about/company.jpg",
       alt: "Engineers wearing hard hats review construction plans indoors",
       position: "center 50%",
+      provenance: "stock",
     },
-    companyIsIllustrative: true,
-    coordination: {
-      src: "/images/about/site-coordination.jpg",
-      alt: "Workers wearing hard hats at a construction site with safety barriers",
-      position: "center 53%",
-    },
-    coordinationIsIllustrative: true,
-    aboutBanner: buildingSite,
+    coordination,
+    aboutBanner: coordination,
     servicesBanner: buildingSite,
-    projectsBanner: buildingSite,
+    projectsBanner: {
+      src: "/images/projects/kkog/industrial-floor.webp",
+      alt: "Wide industrial interior with overhead steelwork",
+      position: "center 46%",
+      provenance: "stock",
+    },
     contactBanner: hero,
   },
 };

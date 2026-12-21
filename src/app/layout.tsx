@@ -18,6 +18,9 @@ const organization = {
   "@context": "https://schema.org",
   "@type": "Organization",
   name: company.name,
+  url: company.siteUrl,
+  logo: company.brand.logo && new URL(company.brand.logo.src, company.siteUrl).href,
+  telephone: company.contact.phone?.international,
   description: company.description,
   address: {
     "@type": "PostalAddress",

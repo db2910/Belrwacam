@@ -1,7 +1,8 @@
 "use client";
 
 import { ArrowRight, Info } from "lucide-react";
-import { useState, useSyncExternalStore, type FormEvent } from "react";
+import { useSearchParams } from "next/navigation";
+import { Suspense, useState, useSyncExternalStore, type FormEvent } from "react";
 
 const inputFields = [
   { id: "enquiry-name", label: "Full name", type: "text", required: true },
@@ -24,7 +25,29 @@ const subscribe = () => () => {};
 const getClientSnapshot = () => true;
 const getServerSnapshot = () => false;
 
-export function EnquiryForm({ options }: { options: readonly { value: string; label: string }[] }) {
+type EnquiryOptions = readonly { value: string; label: string }[];
+type SelectProps = {
+  options: EnquiryOptions;
+  "aria-invalid": boolean;
+  "aria-describedby"?: string;
+};
+
+function EnquirySelect({ options, selected = "", ...accessibility }: SelectProps & { selected?: string }) {
+  return (
+    <select key={selected} id="enquiry-type" required defaultValue={selected} {...accessibility}>
+      <option value="" disabled>Select an enquiry type</option>
+      {options.map(({ value, label }) => <option key={value} value={value}>{label}</option>)}
+    </select>
+  );
+}
+
+function RoutedEnquirySelect(props: SelectProps) {
+  const requested = useSearchParams().get("enquiry");
+  const selected = props.options.find(({ value }) => value === requested)?.value;
+  return <EnquirySelect {...props} selected={selected} />;
+}
+
+export function EnquiryForm({ options }: { options: EnquiryOptions }) {
   const ready = useSyncExternalStore(subscribe, getClientSnapshot, getServerSnapshot);
   const [errors, setErrors] = useState<Record<string, string>>({});
   const [validated, setValidated] = useState(false);
@@ -83,7 +106,7 @@ export function EnquiryForm({ options }: { options: readonly { value: string; la
       </div>
       <div id="enquiry-notice" className="enquiry-notice">
         <Info size={18} aria-hidden="true" />
-        <p><strong>Preview form.</strong> You can check your entries here. Submit enquiries using the direct contact details when available.</p>
+        <p><strong>Online submission is unavailable.</strong> Use the form to check your details, then call the office to discuss your enquiry.</p>
       </div>
       <div className="enquiry-fields">
         {inputFields.map(({ id, label, type, required }) => (
@@ -95,10 +118,9 @@ export function EnquiryForm({ options }: { options: readonly { value: string; la
         ))}
         <div className="form-field form-field-wide">
           <label htmlFor="enquiry-type">Enquiry type</label>
-          <select id="enquiry-type" required defaultValue="" {...errorProps("enquiry-type")}>
-            <option value="" disabled>Select an enquiry type</option>
-            {options.map(({ value, label }) => <option key={value} value={value}>{label}</option>)}
-          </select>
+          <Suspense fallback={<EnquirySelect options={options} {...errorProps("enquiry-type")} />}>
+            <RoutedEnquirySelect options={options} {...errorProps("enquiry-type")} />
+          </Suspense>
           {errorText("enquiry-type")}
         </div>
         <div className="form-field form-field-wide">

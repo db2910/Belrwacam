@@ -1,4 +1,6 @@
-import { CircleCheck, Handshake, Lightbulb, ScanFace, ShieldCheck, Target, UserRound, Waypoints } from "lucide-react";
+import { CircleCheck, Handshake, Lightbulb, ScanFace, Target, UserRound, Waypoints } from "lucide-react";
+import { QualityCommitment } from "@/components/sections/company-sections";
+import { ConstructionApproach } from "@/components/sections/construction-approach";
 import { ContactCta } from "@/components/sections/contact-cta";
 import { PageBanner } from "@/components/sections/page-banner";
 import { Photo } from "@/components/ui/photo";
@@ -13,7 +15,8 @@ const valueIcons = [Handshake, CircleCheck, ScanFace, Lightbulb, Waypoints];
 
 export default function About() {
   const { cio } = company;
-  const hasCioMessage = Boolean(cio.name && cio.message.length);
+  const showDraft = process.env.NODE_ENV === "development" || process.env.SHOW_DRAFT_CIO === "true";
+  const hasCioMessage = cio.message.length > 0 && (cio.messageStatus === "approved" || showDraft);
 
   return (
     <>
@@ -26,7 +29,7 @@ export default function About() {
             {company.overview.map((paragraph) => <p key={paragraph}>{paragraph}</p>)}
           </Reveal>
           <Reveal className="media-frame" direction="right">
-            <Photo photo={company.imagery.company} sizes="(min-width: 48rem) 50vw, 100vw" caption={company.imagery.companyIsIllustrative ? "Illustrative site photo" : undefined} />
+            <Photo photo={company.imagery.company} sizes="(min-width: 48rem) 50vw, 100vw" />
           </Reveal>
         </div>
       </section>
@@ -74,27 +77,10 @@ export default function About() {
         </div>
       </section>
 
-      <section className="section section-tint" aria-labelledby="quality-safety">
-        <div className="shell split">
-          <Reveal className="media-frame" direction="left">
-            <Photo photo={company.imagery.coordination} sizes="(min-width: 48rem) 48vw, 100vw" caption={company.imagery.coordinationIsIllustrative ? "Illustrative site photo" : undefined} />
-          </Reveal>
-          <Reveal className="split-copy" direction="right">
-            <h2 id="quality-safety">Commitment to quality and safety</h2>
-            {company.approachStatus === "provisional" && <p>Proposed priorities for site planning and review, pending company approval.</p>}
-            <ul className="quality-list">
-              {company.qualityAndSafety.map(({ title, description }) => (
-                <li key={title}>
-                  <ShieldCheck size={22} aria-hidden="true" />
-                  <div><h3>{title}</h3><p>{description}</p></div>
-                </li>
-              ))}
-            </ul>
-          </Reveal>
-        </div>
-      </section>
+      <QualityCommitment />
+      <ConstructionApproach />
 
-      <section className="section" aria-labelledby="cio">
+      <section className="section" id="cio-section" aria-labelledby="cio">
         <div className="shell cio-layout">
           <Reveal className="cio-portrait" direction="left">
             {cio.portrait ? (
@@ -102,16 +88,16 @@ export default function About() {
             ) : (
               <div className="portrait-placeholder">
                 <UserRound size={68} strokeWidth={1.1} aria-hidden="true" />
-                <p>Official portrait pending</p>
               </div>
             )}
           </Reveal>
           <Reveal className="cio-copy" direction="right">
-            <h2 id="cio">Message from our CIO</h2>
+            <h2 className="eyebrow" id="cio">Message from our CIO</h2>
+            <h3 className="cio-headline">{cio.headline}</h3>
             {hasCioMessage ? (
               <blockquote>{cio.message.map((paragraph) => <p key={paragraph}>{paragraph}</p>)}</blockquote>
             ) : (
-              <p>The approved message will cover how BELRWACAM plans to use technology and innovation to improve day-to-day operations and construction quality.</p>
+              <p>The CIO’s statement is pending company approval.</p>
             )}
             <div className="cio-signature">
               <strong>{cio.name ?? "Name pending confirmation"}</strong>

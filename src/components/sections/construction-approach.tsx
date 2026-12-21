@@ -1,5 +1,4 @@
 import { ClipboardCheck, HardHat, Handshake, ListChecks, ShieldCheck } from "lucide-react";
-import { Photo } from "@/components/ui/photo";
 import { Reveal } from "@/components/ui/reveal";
 import { company } from "@/data/company";
 
@@ -7,17 +6,12 @@ const approachIcons = [ClipboardCheck, ShieldCheck, ListChecks, Handshake, HardH
 
 export function WhyChoose() {
   return (
-    <section className="section section-tint" aria-labelledby="why-choose">
-      <div className="shell approach-layout">
-        <Reveal direction="left" className="approach-intro">
-          <h2 id="why-choose">Why choose {company.brand.wordmark}?</h2>
-          {company.approachStatus === "provisional" && <p>These proposed priorities are pending company approval.</p>}
-          <div className="media-frame coordination-image">
-            <Photo
-              photo={company.imagery.coordination}
-              sizes="(min-width: 48rem) 40vw, 100vw"
-              caption={company.imagery.coordinationIsIllustrative ? "Illustrative site photo" : undefined}
-            />
+    <section className="section" aria-labelledby="why-choose">
+      <div className="shell">
+        <Reveal className="section-head">
+          <div>
+            <h2 id="why-choose">Why choose {company.brand.wordmark}?</h2>
+            {company.approachStatus === "provisional" && <p>These proposed priorities are pending company approval.</p>}
           </div>
         </Reveal>
         <ul className="approach-grid">
@@ -42,7 +36,7 @@ export function ConstructionApproach() {
       <div className="shell">
         <Reveal className="section-head">
           <div>
-            <h2 id="construction-approach">Our construction approach</h2>
+            <h2 id="construction-approach">How we work</h2>
             {company.approachStatus === "provisional" && <p>A proposed process for taking work from the initial brief to handover, pending company approval.</p>}
           </div>
         </Reveal>

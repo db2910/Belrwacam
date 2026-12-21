@@ -4,14 +4,14 @@ import { Brand } from "@/components/ui/brand";
 import { company, navigation, officeLocation } from "@/data/company";
 
 export function Footer() {
-  const { email, phone, whatsapp } = company.contact;
+  const { email, phone, alternatePhone, whatsapp } = company.contact;
 
   return (
     <footer className="site-footer">
       <div className="shell">
         <div className="footer-columns">
           <div className="footer-about">
-            <Brand inverse />
+            <Brand />
             <p>{company.description}</p>
           </div>
           <nav aria-label="Footer navigation">
@@ -23,6 +23,7 @@ export function Footer() {
             <address>
               <span><MapPin size={17} aria-hidden="true" />{officeLocation}</span>
               {phone && <a href={`tel:${phone.international}`}><Phone size={17} aria-hidden="true" />{phone.display}</a>}
+              {alternatePhone && <a href={`tel:${alternatePhone.international}`}><Phone size={17} aria-hidden="true" />{alternatePhone.display}</a>}
               {email && <a href={`mailto:${email}`}><Mail size={17} aria-hidden="true" />{email}</a>}
               {whatsapp && <a href={`https://wa.me/${whatsapp.international.slice(1)}`}><MessageCircle size={17} aria-hidden="true" />WhatsApp</a>}
             </address>

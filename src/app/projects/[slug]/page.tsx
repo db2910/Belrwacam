@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
-import { ArrowLeft, ImageIcon } from "lucide-react";
+import Image from "next/image";
+import { ArrowLeft, Check } from "lucide-react";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ContactCta } from "@/components/sections/contact-cta";
@@ -22,7 +23,8 @@ export async function generateMetadata({ params }: ProjectPageProps): Promise<Me
   const project = projects.find((entry) => entry.slug === slug);
   if (!project) notFound();
 
-  return pageMetadata(project.title, project.description, projectHref(project), project.coverIsIllustrative ? undefined : project.cover);
+  const socialImage = project.cover.provenance === "stock" ? project.clientLogo : project.cover;
+  return pageMetadata(project.title, project.description, projectHref(project), socialImage);
 }
 
 export default async function ProjectPage({ params }: ProjectPageProps) {
@@ -30,38 +32,45 @@ export default async function ProjectPage({ params }: ProjectPageProps) {
   const project = projects.find((entry) => entry.slug === slug);
   if (!project) notFound();
 
+  const facts = [
+    ["Client", project.client],
+    ["Contractor", project.contractor],
+    ["Location", project.location],
+    ["Category", project.category],
+    ["Project type", project.type],
+    ["Status", project.status],
+  ].filter(([, value]) => Boolean(value));
+
   return (
     <>
       <PageBanner
         title={project.title}
-        description={project.client}
+        description={project.location ?? project.description}
         photo={project.cover}
-        label="Project case study"
-        caption={project.coverIsIllustrative ? "Illustrative photo" : undefined}
-        decorative={false}
-        project
+        parent={{ label: "Projects", href: "/projects" }}
+        photoContext={project.cover.provenance === "stock" ? "This photograph shows a warehouse at another site." : undefined}
       />
 
-      <section className="section">
+      <section className="section" aria-labelledby="project-overview">
         <div className="shell">
           <Link href="/projects" className="text-link back-link"><ArrowLeft size={17} aria-hidden="true" /> Back to Projects</Link>
           <div className="case-layout">
             <Reveal className="prose-content" direction="left">
-              <h2>Project overview</h2>
+              <h2 id="project-overview">Project overview</h2>
               {project.overview.map((paragraph) => <p key={paragraph}>{paragraph}</p>)}
-              <h2>Scope of work</h2>
-              {project.scope.length ? (
-                <ul>{project.scope.map((item) => <li key={item}>{item}</li>)}</ul>
-              ) : <p>The scope of work is pending approval for publication.</p>}
             </Reveal>
             <Reveal direction="right">
-              <aside className="panel project-facts" aria-label="Project information">
-                <h2>Project information</h2>
+              <aside className="panel project-facts" aria-labelledby="project-details">
+                <div className="project-facts-heading">
+                  <h2 id="project-details">Project details</h2>
+                  {project.clientLogo && (
+                    <span className="project-client-logo">
+                      <Image src={project.clientLogo.src} alt={project.clientLogo.alt} fill sizes="64px" />
+                    </span>
+                  )}
+                </div>
                 <dl className="project-meta">
-                  <div><dt>Client</dt><dd>{project.client}</dd></div>
-                  {project.category && <div><dt>Category</dt><dd>{project.category}</dd></div>}
-                  {project.location && <div><dt>Location</dt><dd>{project.location}</dd></div>}
-                  {project.status && <div><dt>Status</dt><dd>{project.status}</dd></div>}
+                  {facts.map(([label, value]) => <div key={label}><dt>{label}</dt><dd>{value}</dd></div>)}
                 </dl>
               </aside>
             </Reveal>
@@ -69,19 +78,35 @@ export default async function ProjectPage({ params }: ProjectPageProps) {
         </div>
       </section>
 
-      <section className="section section-soft" aria-labelledby="gallery">
-        <div className="shell">
-          <Reveal className="section-head"><h2 id="gallery">Project gallery</h2></Reveal>
-          {project.gallery.length > 0 ? (
-            <ProjectGallery photos={project.gallery} />
-          ) : (
-            <div className="gallery-placeholder">
-              <ImageIcon size={27} aria-hidden="true" />
-              <p>Project photographs are pending approval.</p>
+      {project.scope.length > 0 && (
+        <section className="section section-soft" aria-labelledby="project-scope">
+          <div className="shell">
+            <Reveal className="section-head"><h2 id="project-scope">Scope of work</h2></Reveal>
+            <div className="scope-grid">
+              {project.scope.map(({ title, activities }, index) => (
+                <Reveal className="panel scope-panel" key={title} delay={index * 0.07}>
+                  <h3>{title}</h3>
+                  <ul>{activities.map(activity => <li key={activity}><Check aria-hidden="true" size={17} />{activity}</li>)}</ul>
+                </Reveal>
+              ))}
             </div>
-          )}
-        </div>
-      </section>
+          </div>
+        </section>
+      )}
+
+      {project.gallery.length > 0 && (
+        <section className="section" aria-labelledby="gallery">
+          <div className="shell">
+            <Reveal className="section-head">
+              <div>
+                <h2 id="gallery">Warehouse gallery</h2>
+                {project.gallery.some(photo => photo.provenance === "stock") && <p>These photographs show warehouse structures and interiors at other sites.</p>}
+              </div>
+            </Reveal>
+            <ProjectGallery photos={project.gallery} />
+          </div>
+        </section>
+      )}
       <ContactCta />
     </>
   );

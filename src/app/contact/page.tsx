@@ -9,7 +9,7 @@ const description = "Find office and contact information for BELRWACAM Ltd in Ki
 export const metadata = pageMetadata("Contact Us", description, "/contact", company.imagery.contactBanner);
 
 export default function ContactPage() {
-  const { email, phone, whatsapp, hours } = company.contact;
+  const { email, phone, alternatePhone, whatsapp, hours } = company.contact;
   const { district, mapUrl, street } = company.location;
   const locationLink = mapUrl ?? `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(officeLocation)}`;
 
@@ -34,7 +34,11 @@ export default function ContactPage() {
                 </div>
                 <div>
                   <dt><Phone size={21} aria-hidden="true" />Telephone</dt>
-                  <dd>{phone ? <a href={`tel:${phone.international}`}>{phone.display}</a> : "Pending confirmation"}</dd>
+                  <dd className="contact-phones">
+                    {phone && <a href={`tel:${phone.international}`}>{phone.display}</a>}
+                    {alternatePhone && <a href={`tel:${alternatePhone.international}`}>{alternatePhone.display}</a>}
+                    {!phone && !alternatePhone && "Pending confirmation"}
+                  </dd>
                 </div>
                 <div>
                   <dt><Mail size={21} aria-hidden="true" />Email</dt>
